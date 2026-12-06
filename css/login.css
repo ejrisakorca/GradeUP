@@ -1,0 +1,23 @@
+/* =========================================================
+   GradeUP — Login page (login.html) — Person 5
+   ========================================================= */
+
+/* The form stays hidden until a role is selected (js/login.js shows it) */
+.login-form {
+  display: none;
+}
+
+/* Selected role card */
+.role-card.selected {
+  border-color: var(--green-active);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Error / success message under the fields */
+.form-message.error {
+  color: var(--status-danger);
+}
+
+.form-message.success {
+  color: var(--status-success);
+}
