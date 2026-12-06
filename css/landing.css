@@ -35,6 +35,10 @@
   border-bottom-color: var(--green);
 }
 
+.nav-links a.active {
+  border-bottom-color: var(--green);
+}
+
 
 /* ---------- Hero (Person 2) ---------- */
 .hero {
