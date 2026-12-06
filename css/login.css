@@ -1,19 +1,190 @@
-/* =========================================================
-   GradeUP — Login page (login.html) — Person 5
-   ========================================================= */
-
-/* The form stays hidden until a role is selected (js/login.js shows it) */
-.login-form {
-  display: none;
+html {
+  height: 100%;
 }
 
-/* Selected role card */
+body {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.login-page {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  height: 640px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+}
+
+.login-image {
+  width: 30%;
+}
+
+.login-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.login-box {
+  width: 70%;
+  padding: 48px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+}
+
+.login-logo {
+  font-size: 64px;
+  color: var(--navy);
+}
+
+.login-box h1 {
+  font-size: 40px;
+  color: var(--navy);
+  margin: 8px 0;
+}
+
+.login-box h2 {
+  font-size: var(--fs-h3);
+  margin: 32px 0 16px;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.blob-top {
+  width: 180px;
+  height: 180px;
+  background: var(--blob-beige);
+  top: -60px;
+  right: -60px;
+}
+
+.blob-bottom {
+width: 140px;
+height: 140px;
+background: var(--blob-lavender);
+bottom: -60px;
+right: 40px;
+}
+
+.role-options {
+  display: flex;
+  gap: 16px;
+}
+
+.role-card {
+  flex: 1;
+  padding: 24px 16px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.role-card i {
+font-size: 36px;
+color: var(--navy);
+}
+
+.role-card h3 {
+  margin: 8px 0 4px;
+}
+
+.role-card p {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.login-form {
+  display: none;
+  text-align: left;
+  margin-top: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-body);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 16px;
+  margin: 16px 0;
+  font-size: var(--fs-h3);
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-link,
+.back-link {
+  color: var(--green);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-link:hover,
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+}
+
+.back-link i {
+  margin-right: 6px;
+}
+
+@media (max-width: 768px) {
+  .login-page {
+    height: auto;
+  }
+
+  .login-image {
+    display: none;
+  }
+
+  .login-box {
+    width: 100%;
+    padding: 32px 20px;
+  }
+}
+
 .role-card.selected {
   border-color: var(--green-active);
   box-shadow: var(--shadow-hover);
 }
 
-/* Error / success message under the fields */
 .form-message.error {
   color: var(--status-danger);
 }
