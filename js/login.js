@@ -1,9 +1,3 @@
-// GradeUP — Login page (login.html) — Person 5
-// 1. The user picks a role (Student / Teacher).
-// 2. The form appears and the email field is pre-filled with the right domain.
-// 3. On submit we check the email and password and show a message.
-
-// The email domain and form title for each role
 const roles = {
   student: {
     domain: "@student.uni-pr.edu",
@@ -11,7 +5,7 @@ const roles = {
   },
   teacher: {
     domain: "@uni-pr.edu",
-    title: "Teacher Login"
+    title: "Professor Login"
   }
 };
 
@@ -22,19 +16,21 @@ const formTitle = document.querySelector("#form-title");
 const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const formMessage = document.querySelector("#form-message");
+const forgotLink = document.querySelector("#forgot-link");
+const backLink = document.querySelector("#back-link");
+const resetForm = document.querySelector("#reset-form");
+const resetEmail = document.querySelector("#reset-email");
+const resetMessage = document.querySelector("#reset-message");
 
 let selectedRole = "";
 
 function selectRole(role) {
   selectedRole = role;
 
-  // Keep what the user already typed before "@", then add the domain of the new role
-  const username = emailInput.value.split("@")[0];
-  emailInput.value = username + roles[role].domain;
+  emailInput.value = roles[role].domain;
 
   formTitle.textContent = roles[role].title;
 
-  // Highlight only the selected card
   if (role === "student") {
     studentCard.classList.add("selected");
     teacherCard.classList.remove("selected");
@@ -44,11 +40,11 @@ function selectRole(role) {
   }
 
   loginForm.style.display = "block";
+  resetForm.style.display = "none";
   showMessage("", "");
   emailInput.focus();
 }
 
-// type = "error", "success" or "" (no message)
 function showMessage(text, type) {
   formMessage.textContent = text;
   formMessage.classList.remove("error", "success");
@@ -65,14 +61,22 @@ teacherCard.addEventListener("click", function () {
   selectRole("teacher");
 });
 
-// When the email field gets focus, put the cursor right before "@",
-// so the user types the username and the domain stays as it is.
-// setTimeout waits until the browser has finished placing the cursor itself.
+
+
 emailInput.addEventListener("focus", function () {
   setTimeout(function () {
     const atPosition = emailInput.value.indexOf("@");
     if (atPosition !== -1) {
       emailInput.setSelectionRange(atPosition, atPosition);
+    }
+  }, 0);
+});
+
+resetEmail.addEventListener("focus", function () {
+  setTimeout(function () {
+    const atPosition = resetEmail.value.indexOf("@");
+    if (atPosition !== -1) {
+      resetEmail.setSelectionRange(atPosition, atPosition);
     }
   }, 0);
 });
@@ -92,5 +96,41 @@ loginForm.addEventListener("submit", function (event) {
     showMessage("Password must be at least 8 characters.", "error");
   } else {
     showMessage("Welcome, " + username + "! Logging you in...", "success");
+  }
+});
+
+forgotLink.addEventListener("click", function (event) {
+  event.preventDefault();              
+  loginForm.style.display = "none";
+  resetForm.style.display = "block";
+  resetEmail.value = emailInput.value;   
+  resetMessage.textContent = "";
+  resetEmail.focus();
+});
+
+backLink.addEventListener("click", function (event) {
+  event.preventDefault();
+  resetForm.style.display = "none";
+  loginForm.style.display = "block";
+  emailInput.value = roles[selectedRole].domain;
+  emailInput.focus();
+});
+
+resetForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const domain = roles[selectedRole].domain;
+  const email = resetEmail.value.trim().toLowerCase();
+  const username = email.split("@")[0];
+
+  resetMessage.classList.remove("error", "success");
+
+  if (username === "" || email !== username + domain) {
+    resetMessage.textContent = "Please write a valid email that ends with " + domain + ".";
+    resetMessage.classList.add("error");
+  }
+  else {
+    resetMessage.textContent = "We sent a reset link to " + email + ". Check your inbox.";
+    resetMessage.classList.add("success");
   }
 });
