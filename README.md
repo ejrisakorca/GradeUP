@@ -3,13 +3,18 @@ Një projekt universitar në grup, i fokusuar në zhvillimin e softuerit, menaxh
 
 ## Struktura
 ```
-index.html        Landing page (Home, About, Features, Contact)
-login.html        Login (Student / Teacher)
+index.html        Home (navbar, hero, kartat)
+about.html        About Us
+features.html     Features
+contact.html      Contact
+login.html        Login (Student / Professor)
 css/variables.css Ngjyrat, fontet, madhësitë (të përbashkëta)
 css/base.css      Butona, karta, badge, stile bazë
-css/landing.css   Stilet e landing page
+css/landing.css   Navbar, hero dhe kartat
+css/about.css     Stilet e faqes About
 css/login.css     Stilet e login
-js/main.js        JavaScript (Niveli 4)
+js/main.js        JavaScript i përbashkët (më vonë)
+js/login.js       Logjika e login-it
 assets/img/       Fotot
 pages/            Faqet e aplikacionit (student / teacher)
 docs/             Udhëzuesi i dizajnit dhe workflow i ekipit
