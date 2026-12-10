@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" role="img" aria-label="Teacher avatar">
+  <defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="#e6f0e8"/>
+    <!-- blazer, shirt, lapels -->
+    <path d="M24 200 C28 158 60 142 100 142 C140 142 172 158 176 200 Z" fill="#15333c"/>
+    <path d="M82 142 L100 180 L118 142 Z" fill="#ffffff"/>
+    <path d="M82 142 L95 172 L87 178 L72 148 Z" fill="#1f4550"/>
+    <path d="M118 142 L105 172 L113 178 L128 148 Z" fill="#1f4550"/>
+    <!-- neck, ears, face -->
+    <rect x="88" y="116" width="24" height="30" fill="#d9a07c"/>
+    <ellipse cx="66" cy="96" rx="6" ry="9" fill="#e0aa86"/>
+    <ellipse cx="134" cy="96" rx="6" ry="9" fill="#e0aa86"/>
+    <ellipse cx="100" cy="92" rx="34" ry="40" fill="#e9b48f"/>
+    <!-- hair -->
+    <path d="M66 88 C62 52 82 38 102 38 C124 38 140 54 134 88 C132 74 126 66 116 61 C104 66 86 64 76 59 C70 68 68 78 66 88 Z" fill="#3b2a20"/>
+    <!-- beard, moustache, smile -->
+    <path d="M66 90 C66 120 82 137 100 137 C118 137 134 120 134 90 C130 103 126 109 118 111 C110 105 90 105 82 111 C74 109 70 103 66 90 Z" fill="#3b2a20"/>
+    <path d="M84 112 Q100 103 116 112 Q100 109 84 112 Z" fill="#2e2018"/>
+    <path d="M90 116 Q100 126 110 116 Z" fill="#fff"/>
+    <!-- brows, eyes, nose -->
+    <path d="M78 78 Q86 74 94 77 M106 77 Q114 74 122 78" stroke="#2e2018" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="86" cy="91" rx="2.8" ry="3.2" fill="#1b130e"/>
+    <ellipse cx="114" cy="91" rx="2.8" ry="3.2" fill="#1b130e"/>
+    <path d="M100 95 Q97 103 101 104" stroke="#c98d68" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- glasses -->
+    <g fill="none" stroke="#1b2b33" stroke-width="2.5" stroke-linecap="round">
+      <rect x="75" y="82" width="22" height="17" rx="5"/>
+      <rect x="103" y="82" width="22" height="17" rx="5"/>
+      <path d="M97 89 Q100 86 103 89 M75 88 L67 86 M125 88 L133 86"/>
+    </g>
+  </g>
+</svg>
