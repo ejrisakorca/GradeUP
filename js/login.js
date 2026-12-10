@@ -50,7 +50,8 @@ function startLogin() {
       return;
     }
     showMessage(message, "Demo login successful.", "success");
-    window.location.href = details.page;
+    const base = window.location.pathname.includes("/pages/") ? "../" : "";
+    window.location.href = base + details.page;
   });
   document.querySelector("#forgot-link").addEventListener("click", function (event) {
     event.preventDefault();
