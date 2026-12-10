@@ -1,0 +1,53 @@
+body[data-page="grades"] { --page-accent: var(--icon-grades); }
+
+.grading-note { display: grid; grid-template-columns: auto auto; align-items: center; gap: 3px 8px; padding: 10px 12px; border: 1px solid #efe3c9; border-radius: 10px; color: #88611e; background: #fff8e9; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.grading-note i { grid-row: span 2; font-size: 15px; }
+.grading-note span { color: #a6844c; font-size: 8px; font-weight: 500; }
+.grades-table-panel { margin-bottom: 22px; border-color: transparent; background: transparent; box-shadow: none; }
+.grades-table { width: 100%; min-width: 800px; margin: 0; vertical-align: middle; }
+.grades-table > :not(caption) > * > * { background-color: transparent; }
+.grades-table thead th { padding: 12px 10px; border-bottom-color: var(--border); color: #7b8887; font-size: 9px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
+.grades-table tbody td { padding: 12px 10px; border-bottom-color: #f0eee8; color: var(--text); font-size: 10px; vertical-align: middle; }
+.grades-table tbody tr:last-child td { border-bottom: 0; }
+.grades-table tbody tr:hover { background: #fcfcf8; }
+.grade-final { color: var(--navy); font-size: 15px; font-weight: 800; }
+.grade-final.is-failing { color: var(--status-danger); }
+.grade-status { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.grade-status-passed { color: #28714a; background: #e6f3e9; }
+.grade-status-failed { color: #ae423b; background: #fdebe8; }
+.grade-status-progress { color: #586a78; background: #edf1f3; }
+.grade-subject-row { cursor: pointer; }
+.grade-subject-row:focus { outline: 2px solid var(--icon-grades); outline-offset: -2px; }
+.grading-formula { margin: 11px 0 0; color: var(--text-muted); font-size: 9px; }
+.calculator-section { margin-top: 0; margin-bottom: 4px; }
+.calculator-card { height: 100%; }
+.calculator-card .panel-heading .eyebrow { color: #9a6b1c; }
+.calculator-card > .text-muted { margin: -4px 0 16px; font-size: 10px; line-height: 1.6; }
+.calculator-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.calculator-form .btn { width: 100%; }
+.calculator-result { min-height: 42px; margin-top: 13px; padding: 11px 12px; border-radius: 9px; color: var(--text-muted); background: #faf7ef; font-size: 10px; line-height: 1.55; }
+.calculator-result.has-result { color: #765417; background: #fff4dc; }
+.calculator-result.has-error { color: #a63d37; background: var(--status-danger-soft); }
+.grade-detail-chart { display: grid; gap: 10px; margin-top: 17px; padding-top: 14px; border-top: 1px solid #f0eee8; }
+.detail-progress-row { display: grid; grid-template-columns: 80px 1fr 22px; align-items: center; gap: 8px; color: var(--text-muted); font-size: 9px; }
+.detail-progress-row .progress-track span { background: #d2a951; }
+
+@media (max-width: 650px) {
+  .grading-note { white-space: normal; }
+  .grades-table-panel > .panel-heading { align-items: stretch; flex-direction: column; }
+  .grades-table-panel .filter-inputs { align-items: stretch; flex-direction: column; width: 100%; }
+  .grades-table-panel .search-field { width: 100%; min-width: 0; }
+  .grades-table-panel .filter-inputs .form-select { width: 100%; min-width: 0; }
+  .grades-table-wrap { overflow: visible; }
+  .grades-table { display: block; min-width: 0; }
+  .grades-table thead { display: none; }
+  .grades-table tbody { display: grid; gap: 9px; }
+  .grades-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+  .grades-table td { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 7px; padding: 7px 4px !important; border: 0 !important; font-size: 9px !important; }
+  .grades-table td:first-child { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
+  .grades-table td:first-child::before { display: none; }
+  .grades-table td::before { content: attr(data-label); color: var(--text-muted); font-size: 8px; }
+  .grades-table td:last-child { grid-column: 1 / -1; justify-content: flex-start; border-top: 1px solid #f0eee8 !important; }
+  .calculator-form { grid-template-columns: 1fr; }
+  .calculator-form .form-span { grid-column: auto; }
+}
