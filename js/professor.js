@@ -1,5 +1,4 @@
-// Show the professor's saved classes, students, assignments, and grades.
-// This beginner version keeps the pages simple and read-only.
+
 function showProfessorPage() {
   const app = window.GradeUP;
   const page = document.body.getAttribute("data-prof-page");
