@@ -1,0 +1,356 @@
+.about-detail {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-6) 0;
+  background: var(--bg-page);
+}
+
+.about-detail-header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.about-detail-header h1 {
+  max-width: 760px;
+  color: var(--navy);
+  font-size: var(--fs-hero);
+  font-weight: 800;
+}
+
+.about-detail-header p {
+  max-width: 650px;
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.detail-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  color: var(--green);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.detail-kicker i {
+  font-size: 18px;
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.detail-back:hover {
+  color: var(--green);
+}
+
+.detail-section {
+  position: relative;
+  z-index: 1;
+}
+
+.detail-section h2 {
+  color: var(--navy);
+  font-size: var(--fs-h1);
+}
+
+.detail-section p {
+  color: var(--text-muted);
+}
+
+.detail-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.detail-blob-one {
+  width: 360px;
+  height: 360px;
+  top: 0;
+  right: -180px;
+  border: 2px solid var(--blob-lavender);
+  background: transparent;
+}
+
+.detail-blob-two {
+  width: 320px;
+  height: 240px;
+  bottom: -140px;
+  left: -100px;
+  background: var(--blob-beige);
+}
+
+.who-page .container {
+  position: relative;
+  z-index: 1;
+  padding-left: 48px;
+}
+
+.who-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.who-principle {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.who-principle-featured {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--text-on-dark);
+}
+
+.who-principle > i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  background: var(--tint-green);
+  color: var(--green);
+  font-size: 24px;
+}
+
+.who-principle-featured > i {
+  background: rgba(255, 255, 255, 0.12);
+  color: #b9dcc8;
+}
+
+.who-principle h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-h2);
+}
+
+.who-principle-featured h2 {
+  color: var(--text-on-dark);
+}
+
+.who-principle-featured p {
+  color: #dce8e3;
+}
+
+.who-principle > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  color: var(--green);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.who-principle-featured > div {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #b9dcc8;
+}
+
+.team-section {
+  margin-top: var(--space-6);
+}
+
+.team-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.team-heading h2 {
+  font-size: var(--fs-h1);
+}
+
+.team-heading p {
+  max-width: 560px;
+  text-align: right;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.team-card {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.team-avatar {
+  display: grid;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-3);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--text-on-dark);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.team-avatar-beige {
+  background: var(--blob-beige);
+  color: var(--navy);
+}
+
+.team-avatar-green {
+  background: var(--green);
+}
+
+.team-avatar-lavender {
+  background: var(--blob-lavender);
+  color: var(--navy);
+}
+
+.team-card h3 {
+  color: var(--navy);
+  font-size: var(--fs-h3);
+}
+
+.team-role {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--green);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.team-card > p:last-child {
+  font-size: var(--fs-small);
+}
+
+.journey-section {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.journey-section h2 {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-h1);
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.journey-phase {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--green);
+}
+
+.journey-phase span {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--green);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.journey-phase h3 {
+  margin-bottom: var(--space-2);
+  color: var(--navy);
+  font-size: var(--fs-h3);
+}
+
+.journey-phase p {
+  font-size: var(--fs-small);
+}
+
+.detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.detail-nav a {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--navy);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.detail-nav a:hover,
+.detail-nav a[aria-current="page"] {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+@media (max-width: 992px) {
+  .about-detail-header {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .about-detail {
+    padding: var(--space-5) 0;
+  }
+
+  .who-page .container {
+    padding-left: 16px;
+  }
+
+  .team-heading,
+  .journey-grid,
+  .who-principles,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-heading p {
+    text-align: left;  }
+
+  .journey-section {
+    padding: var(--space-4);
+  }
+}

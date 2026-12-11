@@ -1,4 +1,4 @@
-// Let the user choose a role, sign in, or ask for password help.
+
 function startLogin() {
   const roles = {
     student: { domain: "@student.uni-pr.edu", title: "Student Login", page: "dashboard.html" },
@@ -13,6 +13,7 @@ function startLogin() {
   const resetForm = document.querySelector("#reset-form");
   const resetEmail = document.querySelector("#reset-email");
   const resetMessage = document.querySelector("#reset-message");
+  const backHome = document.querySelector(".back-home");
   let selectedRole = "";
 
   function showMessage(element, text, type) {
@@ -77,5 +78,12 @@ function startLogin() {
     }
     showMessage(resetMessage, "Contact your school to reset your password.", "success");
   });
+
+  // Return to Why GradeUP only when the link came from that page.
+  if (window.location.search.indexOf("from=why-gradeup") !== -1) {
+    backHome.href = "why-gradeup.html";
+    backHome.setAttribute("aria-label", "Back to Why GradeUP");
+    backHome.setAttribute("title", "Back to Why GradeUP");
+  }
 }
 startLogin();
