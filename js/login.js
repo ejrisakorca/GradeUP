@@ -53,8 +53,9 @@ function startLogin() {
     showMessage(message, "Demo login successful.", "success");
     const base = window.location.pathname.includes("/pages/") ? "../" : "";
        let page = details.page;
-    const settings = JSON.parse(localStorage.getItem("gradeup.settings.v1") || "{}");
-    if (selectedRole === "student" && settings.startPage) page = settings.startPage;
+    const settingsKey = selectedRole === "student" ? "gradeup.settings.v1" : "gradeup.professor.settings.v1";
+    const settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+    if (settings.startPage) page = settings.startPage;
     window.location.href = base + page;
   });
   document.querySelector("#forgot-link").addEventListener("click", function (event) {
