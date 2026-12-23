@@ -52,7 +52,10 @@ function startLogin() {
     }
     showMessage(message, "Demo login successful.", "success");
     const base = window.location.pathname.includes("/pages/") ? "../" : "";
-    window.location.href = base + details.page;
+       let page = details.page;
+    const settings = JSON.parse(localStorage.getItem("gradeup.settings.v1") || "{}");
+    if (selectedRole === "student" && settings.startPage) page = settings.startPage;
+    window.location.href = base + page;
   });
   document.querySelector("#forgot-link").addEventListener("click", function (event) {
     event.preventDefault();
