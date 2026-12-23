@@ -4,7 +4,9 @@
    to avoid merge conflicts.
    ========================================================= */
 
-/* ---------- Header / Navbar (Person 1) ---------- */
+/* ---------- Header / Navbar (Person 1)
+ ---------- */
+ 
 .site-header {
   position: relative;
   z-index: 10;

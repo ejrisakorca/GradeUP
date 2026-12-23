@@ -30,6 +30,7 @@ function showProfessorPage() {
     }
     return "Unassigned";
   }
+  
   const link = document.querySelector('[data-nav="' + page + '"]');
   if (link) link.classList.add("is-active");
 
