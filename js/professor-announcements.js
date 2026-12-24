@@ -1,8 +1,3 @@
-
-/* =====================================
-   GRADEUP - PROFESSOR ANNOUNCEMENTS
-===================================== */
-
 const announcementForm = document.getElementById("announcement-form");
 const announcementList = document.getElementById("announcement-list");
 
@@ -27,9 +22,6 @@ try {
     announcements = [];
 }
 
-
-/* SAVE ANNOUNCEMENTS */
-
 function saveAnnouncements() {
     try {
         localStorage.setItem(
@@ -41,9 +33,6 @@ function saveAnnouncements() {
     }
 }
 
-
-/* UPDATE STATISTICS */
-
 function updateStatistics() {
 
     totalElement.textContent = announcements.length;
@@ -54,9 +43,6 @@ function updateStatistics() {
 
     classTotalElement.textContent = classAnnouncements.length;
 }
-
-
-/* DISPLAY ANNOUNCEMENTS */
 
 function displayAnnouncements() {
 
@@ -166,9 +152,6 @@ function displayAnnouncements() {
     updateStatistics();
 }
 
-
-/* PUBLISH OR UPDATE ANNOUNCEMENT */
-
 announcementForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -236,9 +219,6 @@ announcementForm.addEventListener("submit", function(event) {
 
 });
 
-
-/* EDIT ANNOUNCEMENT */
-
 function editAnnouncement(id) {
 
     const announcement = announcements.find(
@@ -269,9 +249,6 @@ function editAnnouncement(id) {
 
 }
 
-
-/* DELETE ANNOUNCEMENT */
-
 function deleteAnnouncement(id) {
 
     const confirmed = confirm(
@@ -290,13 +267,7 @@ function deleteAnnouncement(id) {
 
 }
 
-
-/* SEARCH ANNOUNCEMENTS */
-
 searchInput.addEventListener("input", displayAnnouncements);
-
-
-/* CLEAR FORM */
 
 announcementForm.addEventListener("reset", function() {
 
@@ -314,8 +285,5 @@ announcementForm.addEventListener("reset", function() {
     }, 0);
 
 });
-
-
-/* INITIAL LOAD */
 
 displayAnnouncements();

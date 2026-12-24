@@ -1,4 +1,3 @@
-// Student profile: show and save contact information.
 function showProfile() {
   const app = window.GradeUP;
   const key = "gradeup.profile.v1";
@@ -10,7 +9,9 @@ function showProfile() {
     notifications: "all"
   });
 
-  function get(id) { return document.getElementById(id); }
+  function get(id) {
+    return document.getElementById(id);
+  }
 
   function render() {
     get("profile-show-email").textContent = profile.email;

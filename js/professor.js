@@ -4,13 +4,37 @@ function showProfessorPage() {
   const page = document.body.getAttribute("data-prof-page");
   const today = app.dateKey(new Date());
   const classes = app.readStorage("gradeup.professor.classes.v1", [
-    { id: "c1", name: "Mathematics - Semester 1", subject: "Mathematics", room: "Room 204", year: "2026-27" },
-    { id: "c2", name: "Physics - Semester 1", subject: "Physics", room: "Science Lab 2", year: "2026-27" }
+    {
+      id: "c1",
+      name: "Mathematics - Semester 1",
+      subject: "Mathematics",
+      room: "Room 204",
+      year: "2026-27"
+    },
+    {
+      id: "c2",
+      name: "Physics - Semester 1",
+      subject: "Physics",
+      room: "Science Lab 2",
+      year: "2026-27"
+    }
   ]);
   const students = app.readStorage("gradeup.professor.students.v1", [
     { id: "s1", name: "Arta Hoxha", email: "arta.hoxha@student.uni-pr.edu", classId: "c1", score: 92 },
-    { id: "s2", name: "Dardan Hoxha", email: "dardan.hoxha@student.uni-pr.edu", classId: "c1", score: 89 },
-    { id: "s3", name: "Lira Mehmeti", email: "lira.mehmeti@student.uni-pr.edu", classId: "c2", score: 91 }
+    {
+      id: "s2",
+      name: "Dardan Hoxha",
+      email: "dardan.hoxha@student.uni-pr.edu",
+      classId: "c1",
+      score: 89
+    },
+    {
+      id: "s3",
+      name: "Lira Mehmeti",
+      email: "lira.mehmeti@student.uni-pr.edu",
+      classId: "c2",
+      score: 91
+    }
   ]);
   const assignments = app.readStorage("gradeup.professor.assignments.v1", [
     { id: "a1", title: "Linear equations practice", classId: "c1", due: today, status: "Open" },
@@ -22,7 +46,9 @@ function showProfessorPage() {
   ]);
   const attendance = app.readStorage("gradeup.professor.attendance.v1", []);
 
-  function get(id) { return document.getElementById(id); }
+  function get(id) {
+    return document.getElementById(id);
+  }
   function className(id) {
     for (let i = 0; i < classes.length; i++) {
       if (classes[i].id === id) return classes[i].name;
@@ -208,7 +234,10 @@ function showProfessorPage() {
       const id = event.target.getAttribute("data-delete-event");
       if (!id || !confirm("Delete this event?")) return;
       for (let i = 0; i < events.length; i++) {
-        if (events[i].id === id) { events.splice(i, 1); break; }
+        if (events[i].id === id) {
+          events.splice(i, 1);
+          break;
+        }
       }
       saveEvents();
     });
