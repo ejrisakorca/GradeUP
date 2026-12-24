@@ -110,26 +110,109 @@ function showProfessorPage() {
   }
 
   if (page === "calendar") {
-    let events = app.readStorage("gradeup.professor.events.v1", []);
+    const eventsKey = "gradeup.professor.events.v1";
+    let events = app.readStorage(eventsKey, []);
     let month = new Date();
+
     function showMonth() {
       const first = new Date(month.getFullYear(), month.getMonth(), 1);
       const start = new Date(first);
       start.setDate(1 - first.getDay());
       get("calendar-month-label").textContent = month.toLocaleDateString("en", { month: "long", year: "numeric" });
+      const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       let html = "";
+      for (let i = 0; i < weekdays.length; i++) {
+        html += '<div class="calendar-weekday">' + weekdays[i] + "</div>";
+      }
       for (let i = 0; i < 42; i++) {
         const date = new Date(start);
         date.setDate(start.getDate() + i);
         const dateKey = app.dateKey(date);
-        html += '<div class="calendar-day" data-date="' + dateKey + '"><span>' + date.getDate() + "</span>";
+        let classes = "calendar-day";
+        if (date.getMonth() !== month.getMonth()) classes += " muted";
+        if (dateKey === today) classes += " today";
+        html += '<div class="' + classes + '" data-date="' + dateKey +
+          '"><span class="calendar-day-number">' + date.getDate() + "</span>";
         for (let j = 0; j < events.length; j++) {
-          if (events[j].date === dateKey) html += "<small>" + app.escapeHTML(events[j].title) + "</small>";
+          if (events[j].date === dateKey) {
+            html += '<span class="calendar-event-chip type-' + app.escapeHTML(events[j].type).toLowerCase() +
+              '">' + app.escapeHTML(events[j].title) + "</span>";
+          }
         }
         html += "</div>";
       }
       get("calendar-grid").innerHTML = html;
     }
+
+    function showAgenda() {
+      let html = "";
+      for (let i = 0; i < events.length; i++) {
+        const item = events[i];
+        if (item.date < today) continue;
+        let details = item.type;
+        if (item.classId) details += " · " + className(item.classId);
+        if (item.location) details += " · " + item.location;
+        if (item.notes) details += " · " + item.notes;
+        html += '<div class="agenda-event"><time>' +
+          app.formatDate(item.date, { month: "short", day: "numeric" }) + "<br>" +
+          app.escapeHTML(item.time) + "</time><div><strong>" + app.escapeHTML(item.title) +
+          "</strong><small>" + app.escapeHTML(details) +
+          '</small></div><button type="button" data-delete-event="' + item.id + '">Delete</button></div>';
+      }
+      get("calendar-agenda").innerHTML = html || '<p class="calendar-empty">No upcoming events.</p>';
+    }
+
+    function saveEvents() {
+      events.sort(function (a, b) {
+        return (a.date + a.time).localeCompare(b.date + b.time);
+      });
+      const saved = app.writeStorage(eventsKey, events);
+      showMonth();
+      showAgenda();
+      return saved;
+    }
+
+    for (let i = 0; i < classes.length; i++) {
+      const option = document.createElement("option");
+      option.value = classes[i].id;
+      option.textContent = classes[i].name;
+      get("event-class").appendChild(option);
+    }
+
+    get("create-event-button").addEventListener("click", function () {
+      get("event-form").reset();
+      get("event-date").value = today;
+      get("event-error").textContent = "";
+      get("event-dialog").showModal();
+    });
+
+    get("event-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const title = get("event-title").value.trim();
+      if (title === "") {
+        get("event-error").textContent = "Write a title for the event.";
+        return;
+      }
+      events.push({
+        id: "event-" + Date.now(), title: title,
+        type: get("event-type").value, classId: get("event-class").value,
+        date: get("event-date").value, time: get("event-time").value,
+        location: get("event-location").value.trim(), notes: get("event-notes").value.trim()
+      });
+      month = app.parseDate(get("event-date").value);
+      get("event-dialog").close();
+      if (saveEvents()) app.toast("Event saved.");
+    });
+
+    get("calendar-agenda").addEventListener("click", function (event) {
+      const id = event.target.getAttribute("data-delete-event");
+      if (!id || !confirm("Delete this event?")) return;
+      for (let i = 0; i < events.length; i++) {
+        if (events[i].id === id) { events.splice(i, 1); break; }
+      }
+      saveEvents();
+    });
+
     get("calendar-prev").addEventListener("click", function () {
       month = new Date(month.getFullYear(), month.getMonth() - 1, 1);
       showMonth();
@@ -139,6 +222,7 @@ function showProfessorPage() {
       showMonth();
     });
     showMonth();
+    showAgenda();
   }
 
   if (page === "profile") {
