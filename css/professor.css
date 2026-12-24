@@ -708,6 +708,7 @@ html {
 }
 .agenda-event button {
   align-self: start;
+  font-size: 10px;
   padding: 2px 4px;
   border: 0;
   color: var(--text-muted);

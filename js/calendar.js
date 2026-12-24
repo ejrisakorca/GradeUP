@@ -93,6 +93,8 @@ function showCalendar() {
     month = new Date(today.getFullYear(), today.getMonth(), 1);
     selectedDate = todayKey;
     render();
+    get("calendar-grid").scrollIntoView({ behavior: "smooth", block: "center" });
+    app.toast("Showing today, " + app.formatDate(todayKey) + ".");
   });
   get("calendar-grid").addEventListener("click", function (event) {
     let button = event.target;
