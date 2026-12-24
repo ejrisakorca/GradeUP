@@ -1,4 +1,3 @@
-// Calculate final grades, update the summary, and estimate a future average.
 function showGrades() {
   const subjects = [
     { name: "Mathematics", teacher: "Dr. Arben Hoxha", first: 8, second: 7, work: 9 },

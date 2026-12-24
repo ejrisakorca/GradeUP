@@ -26,8 +26,15 @@
   font-size: 11px;
 }
 
-.settings-row .btn { flex: 0 0 auto; }
-.settings-row .form-select { width: 170px; flex: 0 0 auto; appearance: auto; }
+.settings-row .btn {
+  flex: 0 0 auto;
+}
+
+.settings-row .form-select {
+  width: 170px;
+  flex: 0 0 auto;
+  appearance: auto;
+}
 
 @media (max-width: 575px) {
   .settings-row {
@@ -36,5 +43,7 @@
     gap: 12px;
   }
 
-  .settings-row .form-select { width: 100%; }
+  .settings-row .form-select {
+    width: 100%;
+  }
 }

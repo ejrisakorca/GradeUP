@@ -1,4 +1,3 @@
-// Student assignments: show, add, complete, and delete assignments.
 function startAssignments() {
   const app = window.GradeUP;
   const key = "gradeup.assignments.v1";
@@ -6,7 +5,9 @@ function startAssignments() {
   let assignments = app.readStorage(key, app.createSampleAssignments());
   let selectedId = "";
 
-  function get(id) { return document.getElementById(id); }
+  function get(id) {
+    return document.getElementById(id);
+  }
   function findAssignment(id) {
     for (let i = 0; i < assignments.length; i++) {
       if (assignments[i].id === id) return assignments[i];
@@ -59,7 +60,9 @@ function startAssignments() {
     get("assignment-dialog").showModal();
   }
 
-  get("add-assignment-button").addEventListener("click", function () { openForm(null); });
+  get("add-assignment-button").addEventListener("click", function () {
+    openForm(null);
+  });
   get("assignment-rows").addEventListener("click", function (event) {
     const id = event.target.getAttribute("data-view");
     if (!id) return;
@@ -76,14 +79,20 @@ function startAssignments() {
     const id = event.target.getAttribute("data-done");
     if (!id) return;
     const item = findAssignment(id);
-    if (item) { item.status = event.target.checked ? "completed" : "pending"; save(); }
+    if (item) {
+      item.status = event.target.checked ? "completed" : "pending";
+      save();
+    }
   });
   get("assignment-form").addEventListener("submit", function (event) {
     event.preventDefault();
     const assigned = get("assignment-assigned").value;
     const due = get("assignment-due").value;
     if (!this.reportValidity()) return;
-    if (due < assigned) { get("assignment-error").textContent = "Due date must follow assigned date."; return; }
+    if (due < assigned) {
+      get("assignment-error").textContent = "Due date must follow assigned date.";
+      return;
+    }
     const oldItem = findAssignment(get("assignment-id").value);
     const file = get("assignment-attachment").files[0];
     const item = {
@@ -103,11 +112,17 @@ function startAssignments() {
   });
   get("edit-assignment-button").addEventListener("click", function () {
     const item = findAssignment(selectedId);
-    if (item) { get("assignment-details-dialog").close(); openForm(item); }
+    if (item) {
+      get("assignment-details-dialog").close();
+      openForm(item);
+    }
   });
   get("complete-assignment-button").addEventListener("click", function () {
     const item = findAssignment(selectedId);
-    if (item) { item.status = item.status === "completed" ? "pending" : "completed"; save(); }
+    if (item) {
+      item.status = item.status === "completed" ? "pending" : "completed";
+      save();
+    }
     get("assignment-details-dialog").close();
   });
   get("delete-assignment-button").addEventListener("click", function () {

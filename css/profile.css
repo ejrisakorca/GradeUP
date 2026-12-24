@@ -5,7 +5,9 @@
   align-items: start;
 }
 
-.profile-card { text-align: center; }
+.profile-card {
+  text-align: center;
+}
 
 .profile-avatar {
   display: grid;
@@ -50,8 +52,14 @@
   font-size: 11px;
 }
 
-.profile-info span { min-width: 0; overflow-wrap: anywhere; }
-.profile-info i { color: var(--green); }
+.profile-info span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-info i {
+  color: var(--green);
+}
 
 .profile-actions {
   display: flex;
@@ -60,5 +68,7 @@
 }
 
 @media (max-width: 900px) {
-  .profile-layout { grid-template-columns: 1fr; }
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
 }

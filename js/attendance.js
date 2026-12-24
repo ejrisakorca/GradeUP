@@ -1,4 +1,3 @@
-// Show sample attendance records and let students filter the list.
 function showAttendance() {
   const records = [
     { date: "2026-11-01", subject: "Mathematics", status: "present", note: "" },

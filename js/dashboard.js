@@ -1,6 +1,7 @@
-// Shared page helpers for menus, dates, messages, and saved data.
 function startDashboard() {
-  function get(id) { return document.getElementById(id); }
+  function get(id) {
+    return document.getElementById(id);
+  }
 
   function toast(message, type) {
     const area = get("toast-region");
@@ -9,7 +10,9 @@ function startDashboard() {
     box.className = "app-toast" + (type === "error" ? " toast-error" : "");
     box.textContent = message;
     area.appendChild(box);
-    setTimeout(function () { box.remove(); }, 4000);
+    setTimeout(function () {
+      box.remove();
+    }, 4000);
   }
 
   function dateKey(date) {
@@ -38,10 +41,17 @@ function startDashboard() {
       localStorage.setItem(key, JSON.stringify(sample));
       return sample;
     }
-    try { return JSON.parse(saved); }
-    catch (error) { toast("Saved data could not be read.", "error"); return sample; }
+    try {
+      return JSON.parse(saved);
+    }
+    catch (error) {
+      toast("Saved data could not be read.", "error");
+      return sample;
+    }
   }
-  function readObject(key, sample) { return readStorage(key, sample); }
+  function readObject(key, sample) {
+    return readStorage(key, sample);
+  }
   function writeStorage(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
@@ -59,11 +69,71 @@ function startDashboard() {
       return dateKey(date);
     }
     return [
-      { id: "math-linear", title: "Linear equations set", subject: "Mathematics", teacher: "Dr. Arben Hoxha", assigned: day(-5), due: day(2), priority: "High", description: "Complete problems 1-18.", instructions: "Show your working.", attachment: "", status: "pending" },
-      { id: "physics-lab", title: "Lab report: motion", subject: "Physics", teacher: "Dr. Luan Berisha", assigned: day(-8), due: day(4), priority: "Normal", description: "Write the motion experiment report.", instructions: "Include a graph and conclusion.", attachment: "", status: "pending" },
-      { id: "cs-arrays", title: "Array sorting exercise", subject: "Computer Science", teacher: "Prof. Elira Berisha", assigned: day(-11), due: day(-2), priority: "High", description: "Compare two sorting approaches.", instructions: "Submit source code.", attachment: "", status: "pending" },
-      { id: "english-essay", title: "Essay: modern voices", subject: "English", teacher: "Ms. Mira Gashi", assigned: day(-3), due: day(7), priority: "Normal", description: "Write an analytical essay.", instructions: "800-1,000 words.", attachment: "", status: "pending" },
-      { id: "math-functions", title: "Functions revision quiz", subject: "Mathematics", teacher: "Dr. Arben Hoxha", assigned: day(-16), due: day(-5), priority: "Low", description: "Review function notation.", instructions: "Completed in class.", attachment: "", status: "completed" }
+      {
+        id: "math-linear",
+        title: "Linear equations set",
+        subject: "Mathematics",
+        teacher: "Dr. Arben Hoxha",
+        assigned: day(-5),
+        due: day(2),
+        priority: "High",
+        description: "Complete problems 1-18.",
+        instructions: "Show your working.",
+        attachment: "",
+        status: "pending"
+      },
+      {
+        id: "physics-lab",
+        title: "Lab report: motion",
+        subject: "Physics",
+        teacher: "Dr. Luan Berisha",
+        assigned: day(-8),
+        due: day(4),
+        priority: "Normal",
+        description: "Write the motion experiment report.",
+        instructions: "Include a graph and conclusion.",
+        attachment: "",
+        status: "pending"
+      },
+      {
+        id: "cs-arrays",
+        title: "Array sorting exercise",
+        subject: "Computer Science",
+        teacher: "Prof. Elira Berisha",
+        assigned: day(-11),
+        due: day(-2),
+        priority: "High",
+        description: "Compare two sorting approaches.",
+        instructions: "Submit source code.",
+        attachment: "",
+        status: "pending"
+      },
+      {
+        id: "english-essay",
+        title: "Essay: modern voices",
+        subject: "English",
+        teacher: "Ms. Mira Gashi",
+        assigned: day(-3),
+        due: day(7),
+        priority: "Normal",
+        description: "Write an analytical essay.",
+        instructions: "800-1,000 words.",
+        attachment: "",
+        status: "pending"
+      },
+      {
+        id: "math-functions",
+        title: "Functions revision quiz",
+        subject: "Mathematics",
+        teacher: "Dr. Arben Hoxha",
+        assigned: day(-16),
+        due: day(-5),
+        priority: "Low",
+        description: "Review function notation.",
+        instructions: "Completed in class.",
+        attachment: "",
+        status: "completed"
+      }
     ];
   }
 
