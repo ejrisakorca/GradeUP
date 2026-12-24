@@ -213,6 +213,12 @@ function showProfessorPage() {
       saveEvents();
     });
 
+    get("calendar-today").addEventListener("click", function () {
+      month = new Date();
+      showMonth();
+      document.querySelector(".calendar-day.today").scrollIntoView({ behavior: "smooth", block: "center" });
+      app.toast("Showing today, " + app.formatDate(today) + ".");
+    });
     get("calendar-prev").addEventListener("click", function () {
       month = new Date(month.getFullYear(), month.getMonth() - 1, 1);
       showMonth();
