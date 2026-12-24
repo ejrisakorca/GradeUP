@@ -1,4 +1,4 @@
-// Let the user choose a role, sign in, or ask for password help.
+
 function startLogin() {
   const roles = {
     student: { domain: "@student.uni-pr.edu", title: "Student Login", page: "dashboard.html" },
@@ -13,6 +13,7 @@ function startLogin() {
   const resetForm = document.querySelector("#reset-form");
   const resetEmail = document.querySelector("#reset-email");
   const resetMessage = document.querySelector("#reset-message");
+  const backHome = document.querySelector(".back-home");
   let selectedRole = "";
 
   function showMessage(element, text, type) {
@@ -51,7 +52,18 @@ function startLogin() {
     }
     showMessage(message, "Demo login successful.", "success");
     const base = window.location.pathname.includes("/pages/") ? "../" : "";
-    window.location.href = base + details.page;
+       let page = details.page;
+    const settingsKey = selectedRole === "student" ? "gradeup.settings.v1" : "gradeup.professor.settings.v1";
+    const settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+    if (settings.startPage) page = settings.startPage;
+
+    // Open the page chosen on Home or Features, but only after login.
+    const next = new URLSearchParams(window.location.search).get("next");
+    const nextPages = ["calendar", "assignments", "grades", "attendance", "profile"];
+    if (nextPages.includes(next)) {
+      page = (selectedRole === "teacher" ? "professor-" : "") + next + ".html";
+    }
+    window.location.href = base + page;
   });
   document.querySelector("#forgot-link").addEventListener("click", function (event) {
     event.preventDefault();
@@ -77,5 +89,12 @@ function startLogin() {
     }
     showMessage(resetMessage, "Contact your school to reset your password.", "success");
   });
+
+  // Return to Why GradeUP only when the link came from that page.
+  if (window.location.search.indexOf("from=why-gradeup") !== -1) {
+    backHome.href = "why-gradeup.html";
+    backHome.setAttribute("aria-label", "Back to Why GradeUP");
+    backHome.setAttribute("title", "Back to Why GradeUP");
+  }
 }
 startLogin();

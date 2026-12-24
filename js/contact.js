@@ -1,3 +1,4 @@
+// Contact form: check the fields and show a message.
 function startContact() {
   const form = document.getElementById("contact-form");
   const status = document.getElementById("contact-status");

@@ -46,6 +46,23 @@
     margin-bottom: var(--space-4);
 }
 
+.about-list-link {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+    border-radius: var(--radius-sm);
+}
+
+.about-list-link:hover h3 {
+    color: var(--green);
+}
+
+.about-list-link:focus-visible {
+    outline: 3px solid var(--green-active);
+    outline-offset: 4px;
+}
+
 .about-list i {
     width: 56px;
     height: 56px;
