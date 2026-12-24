@@ -56,6 +56,13 @@ function startLogin() {
     const settingsKey = selectedRole === "student" ? "gradeup.settings.v1" : "gradeup.professor.settings.v1";
     const settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
     if (settings.startPage) page = settings.startPage;
+
+    // Open the page chosen on Home or Features, but only after login.
+    const next = new URLSearchParams(window.location.search).get("next");
+    const nextPages = ["calendar", "assignments", "grades", "attendance", "profile"];
+    if (nextPages.includes(next)) {
+      page = (selectedRole === "teacher" ? "professor-" : "") + next + ".html";
+    }
     window.location.href = base + page;
   });
   document.querySelector("#forgot-link").addEventListener("click", function (event) {
