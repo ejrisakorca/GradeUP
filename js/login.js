@@ -1,4 +1,3 @@
-
 function startLogin() {
   const roles = {
     student: { domain: "@student.uni-pr.edu", title: "Student Login", page: "dashboard.html" },
@@ -34,11 +33,18 @@ function startLogin() {
     password.focus();
   }
 
-  studentCard.addEventListener("click", function () { chooseRole("student"); });
-  teacherCard.addEventListener("click", function () { chooseRole("teacher"); });
+  studentCard.addEventListener("click", function () {
+    chooseRole("student");
+  });
+  teacherCard.addEventListener("click", function () {
+    chooseRole("teacher");
+  });
   loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!selectedRole) { showMessage(message, "Choose a role first.", "error"); return; }
+    if (!selectedRole) {
+      showMessage(message, "Choose a role first.", "error");
+      return;
+    }
     if (!this.reportValidity()) return;
     const details = roles[selectedRole];
     const address = email.value.trim().toLowerCase();
@@ -57,7 +63,6 @@ function startLogin() {
     const settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
     if (settings.startPage) page = settings.startPage;
 
-    // Open the page chosen on Home or Features, but only after login.
     const next = new URLSearchParams(window.location.search).get("next");
     const nextPages = ["calendar", "assignments", "grades", "attendance", "profile"];
     if (nextPages.includes(next)) {
@@ -67,7 +72,10 @@ function startLogin() {
   });
   document.querySelector("#forgot-link").addEventListener("click", function (event) {
     event.preventDefault();
-    if (!selectedRole) { showMessage(message, "Choose a role first.", "error"); return; }
+    if (!selectedRole) {
+      showMessage(message, "Choose a role first.", "error");
+      return;
+    }
     loginForm.style.display = "none";
     resetForm.style.display = "block";
     resetEmail.value = email.value;
@@ -90,7 +98,6 @@ function startLogin() {
     showMessage(resetMessage, "Contact your school to reset your password.", "success");
   });
 
-  // Return to Why GradeUP only when the link came from that page.
   if (window.location.search.indexOf("from=why-gradeup") !== -1) {
     backHome.href = "why-gradeup.html";
     backHome.setAttribute("aria-label", "Back to Why GradeUP");

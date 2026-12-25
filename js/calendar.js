@@ -1,17 +1,36 @@
-// A simple month calendar with a list of events for the selected day.
 function showCalendar() {
   const app = window.GradeUP;
   const key = "gradeup.calendar.v1";
   const today = new Date();
   const todayKey = app.dateKey(today);
   let events = app.readStorage(key, [
-    { id: "math", title: "Mathematics lecture", type: "class", date: todayKey, start: "10:00", end: "11:15", location: "Room 204", description: "" },
-    { id: "physics", title: "Physics lecture", type: "class", date: app.dateKey(new Date(today.getTime() + 86400000)), start: "09:00", end: "10:15", location: "Science Hall", description: "" }
+    {
+      id: "math",
+      title: "Mathematics lecture",
+      type: "class",
+      date: todayKey,
+      start: "10:00",
+      end: "11:15",
+      location: "Room 204",
+      description: ""
+    },
+    {
+      id: "physics",
+      title: "Physics lecture",
+      type: "class",
+      date: app.dateKey(new Date(today.getTime() + 86400000)),
+      start: "09:00",
+      end: "10:15",
+      location: "Science Hall",
+      description: ""
+    }
   ]);
   let month = new Date(today.getFullYear(), today.getMonth(), 1);
   let selectedDate = todayKey;
 
-  function get(id) { return document.getElementById(id); }
+  function get(id) {
+    return document.getElementById(id);
+  }
   function renderAgenda() {
     let html = "";
     get("selected-day-label").textContent = app.formatDate(selectedDate, {
@@ -93,6 +112,8 @@ function showCalendar() {
     month = new Date(today.getFullYear(), today.getMonth(), 1);
     selectedDate = todayKey;
     render();
+    get("calendar-grid").scrollIntoView({ behavior: "smooth", block: "center" });
+    app.toast("Showing today, " + app.formatDate(todayKey) + ".");
   });
   get("calendar-grid").addEventListener("click", function (event) {
     let button = event.target;
@@ -125,7 +146,10 @@ function showCalendar() {
     if (!this.reportValidity()) return;
     const start = get("event-start").value;
     const end = get("event-end").value;
-    if (end <= start) { get("event-error").textContent = "End time must follow start time."; return; }
+    if (end <= start) {
+      get("event-error").textContent = "End time must follow start time.";
+      return;
+    }
     events.push({
       id: "event-" + Date.now(), title: get("event-title").value.trim(),
       type: get("event-type").value, date: get("event-date").value,

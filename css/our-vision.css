@@ -169,7 +169,7 @@
 
 .vision-pillar > i {
   display: grid;
-  align-items: center;
+  place-items: center;
   width: 52px;
   height: 52px;
   margin-bottom: var(--space-4);

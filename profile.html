@@ -19,7 +19,10 @@
   <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-    <a class="brand" href="index.html"><i class="bi bi-mortarboard-fill"></i><span>Grade<span>UP</span></span></a>
+    <a class="brand" href="index.html">
+      <i class="bi bi-mortarboard-fill"></i>
+      <span>Grade<span>UP</span></span>
+    </a>
     <p class="sidebar-caption">STUDENT PORTAL</p>
     <nav class="sidebar-nav">
       <a class="side-link" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
@@ -30,24 +33,55 @@
     </nav>
     <p class="sidebar-caption sidebar-caption-lower">ACCOUNT</p>
     <nav class="sidebar-nav">
-      <a class="side-link is-active" href="profile.html" aria-current="page"><i class="bi bi-person"></i>Profile</a>
+      <a class="side-link is-active" href="profile.html" aria-current="page">
+        <i class="bi bi-person"></i>
+        Profile
+      </a>
       <a class="side-link" href="settings.html"><i class="bi bi-gear"></i>Settings</a>
     </nav>
     <div class="sidebar-bottom">
-      <div class="sidebar-student"><span class="avatar avatar-small">EK</span><span><strong>Era Krasniqi</strong><small>Student account</small></span></div>
+      <div class="sidebar-student">
+        <span class="avatar avatar-small">EK</span>
+        <span><strong>Era Krasniqi</strong><small>Student account</small></span>
+      </div>
       <a class="side-link logout-link" href="login.html"><i class="bi bi-box-arrow-left"></i>Logout</a>
     </div>
   </aside>
 
   <main class="dashboard-main">
     <header class="topbar">
-      <button class="icon-button mobile-menu-button" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><i class="bi bi-list"></i></button>
-      <div class="breadcrumb-line"><a href="index.html">Home</a><i class="bi bi-chevron-right"></i><span>Profile</span></div>
+      <button
+        class="icon-button mobile-menu-button"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="breadcrumb-line">
+        <a href="index.html">Home</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Profile</span>
+      </div>
       <div class="topbar-actions">
         <span class="topbar-date" data-current-date></span>
-        <button class="icon-button notification-button" type="button" aria-label="Notifications" data-toast="You're all caught up."><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
+        <button
+          class="icon-button notification-button"
+          type="button"
+          aria-label="Notifications"
+          data-toast="You're all caught up."
+        >
+          <i class="bi bi-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
         <details class="profile-menu">
-          <summary><span class="avatar">EK</span><span class="profile-name">Era Krasniqi<small>Student</small></span><i class="bi bi-chevron-down"></i></summary>
+          <summary>
+            <span class="avatar">EK</span>
+            <span class="profile-name">Era Krasniqi<small>Student</small></span>
+            <i class="bi bi-chevron-down"></i>
+          </summary>
           <div class="profile-popover">
             <a href="profile.html">My profile</a>
             <a href="settings.html">Settings</a>
@@ -89,10 +123,20 @@
           </div>
           <form id="student-profile-form">
             <div class="form-grid">
-              <label class="form-field" for="profile-email">Email<input id="profile-email" type="email" required maxlength="120"></label>
-              <label class="form-field" for="profile-phone">Phone<input id="profile-phone" type="tel" maxlength="30" placeholder="Optional"></label>
-              <label class="form-field" for="profile-address">Address<input id="profile-address" maxlength="80" placeholder="Optional"></label>
-              <label class="form-field" for="profile-notifications">Notifications
+              <label class="form-field" for="profile-email">
+                Email
+                <input id="profile-email" type="email" required maxlength="120">
+              </label>
+              <label class="form-field" for="profile-phone">
+                Phone
+                <input id="profile-phone" type="tel" maxlength="30" placeholder="Optional">
+              </label>
+              <label class="form-field" for="profile-address">
+                Address
+                <input id="profile-address" maxlength="80" placeholder="Optional">
+              </label>
+              <label class="form-field" for="profile-notifications">
+                Notifications
                 <select id="profile-notifications">
                   <option value="all">All notifications</option>
                   <option value="important">Important only</option>
@@ -108,7 +152,10 @@
         </section>
       </div>
 
-      <footer class="dashboard-footer">GradeUP student portal <span>Demo data · Not connected to school records</span></footer>
+      <footer class="dashboard-footer">
+        GradeUP student portal
+        <span>Demo data · Not connected to school records</span>
+      </footer>
     </div>
   </main>
 

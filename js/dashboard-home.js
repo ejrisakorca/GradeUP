@@ -1,4 +1,3 @@
-// Show the number of unfinished assignments and their due dates.
 function showDashboardHome() {
   const app = window.GradeUP;
   const box = document.querySelector("[data-dashboard-assignments]");

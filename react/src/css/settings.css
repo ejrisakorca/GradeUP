@@ -1,0 +1,51 @@
+.page-settings {
+  .settings-list {
+    display: grid;
+    gap: 18px;
+    max-width: 760px;
+  }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .settings-row strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+  }
+
+  .settings-row small {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  .settings-row .btn {
+    flex: 0 0 auto;
+  }
+
+  .settings-row .form-select {
+    width: 170px;
+    flex: 0 0 auto;
+    appearance: auto;
+  }
+
+  @media (max-width: 575px) {
+    .settings-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .settings-row .form-select {
+      width: 100%;
+    }
+  }
+}
