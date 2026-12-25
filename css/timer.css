@@ -1,0 +1,22 @@
+.timer-card {
+  max-width: 420px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.timer-face strong {
+  display: block;
+  font-size: 56px;
+  color: var(--navy);
+}
+
+.timer-face span {
+  color: var(--text-muted);
+}
+
+.timer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
