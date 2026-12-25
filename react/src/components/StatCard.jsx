@@ -1,6 +1,6 @@
 function StatCard(props) {
   return (
-    <div className="col-12 col-sm-6 col-xl-3">
+    <div className={props.column || "col-12 col-sm-6 col-xl-3"}>
       <article className="metric-card">
         <div className={"metric-icon " + props.color}>
           <i className={props.icon}></i>

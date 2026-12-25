@@ -1,444 +1,222 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Timer | GradeUP</title>
-
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/dashboard.css">
-<link rel="stylesheet" href="css/timer.css">
-
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stay focused with the GradeUP study timer.">
+  <title>Study Timer | GradeUP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timer.css">
 </head>
+<body data-page="timer">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-<body data-page="study-timer">
-
-<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <a class="brand" href="index.html">
-        <i class="bi bi-mortarboard-fill"></i>
-        <span>Grade<span>UP</span></span>
+      <i class="bi bi-mortarboard-fill"></i>
+      <span>Grade<span>UP</span></span>
     </a>
-
     <p class="sidebar-caption">STUDENT PORTAL</p>
-
     <nav class="sidebar-nav">
-        <a class="side-link" href="dashboard.html">
-            <i class="bi bi-grid-1x2-fill"></i> Dashboard
-        </a>
-
-        <a class="side-link" href="calendar.html">
-            <i class="bi bi-calendar3"></i> Calendar
-        </a>
-
-        <a class="side-link" href="assignments.html">
-            <i class="bi bi-journal-check"></i> Assignments
-        </a>
-
-        <a class="side-link" href="grades.html">
-            <i class="bi bi-bar-chart-line"></i> Grades
-        </a>
-
-        <a class="side-link" href="attendance.html">
-            <i class="bi bi-check2-circle"></i> Attendance
-        </a>
-
-        <a class="side-link is-active" href="study-timer.html">
-            <i class="bi bi-stopwatch"></i> Study Timer
-        </a>
+      <a class="side-link" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+      <a class="side-link" href="calendar.html"><i class="bi bi-calendar3"></i>Calendar</a>
+      <a class="side-link" href="assignments.html"><i class="bi bi-journal-check"></i>Assignments</a>
+      <a class="side-link" href="grades.html"><i class="bi bi-bar-chart-line"></i>Grades</a>
+      <a class="side-link" href="attendance.html"><i class="bi bi-check2-circle"></i>Attendance</a>
+      <a class="side-link is-active" href="timer.html" aria-current="page">
+        <i class="bi bi-stopwatch"></i>
+        Study Timer
+      </a>
     </nav>
-
     <p class="sidebar-caption sidebar-caption-lower">ACCOUNT</p>
-
     <nav class="sidebar-nav">
-        <a class="side-link" href="dashboard.html#profile">
-            <i class="bi bi-person"></i> Profile
-        </a>
-
-        <a class="side-link" href="dashboard.html#settings">
-            <i class="bi bi-gear"></i> Settings
-        </a>
+      <a class="side-link" href="profile.html"><i class="bi bi-person"></i>Profile</a>
+      <a class="side-link" href="settings.html"><i class="bi bi-gear"></i>Settings</a>
     </nav>
-
     <div class="sidebar-bottom">
-        <div class="sidebar-student">
-            <span class="avatar avatar-small">EK</span>
-
-            <span>
-                <strong>Era Krasniqi</strong>
-                <small>Student account</small>
-            </span>
-        </div>
-
-        <a class="side-link logout-link" href="login.html">
-            <i class="bi bi-box-arrow-left"></i> Logout
-        </a>
+      <div class="sidebar-student">
+        <span class="avatar avatar-small">EK</span>
+        <span><strong>Era Krasniqi</strong><small>Student account</small></span>
+      </div>
+      <a class="side-link logout-link" href="login.html"><i class="bi bi-box-arrow-left"></i>Logout</a>
     </div>
+  </aside>
 
-</aside>
-
-
-<!-- MAIN CONTENT -->
-<main class="dashboard-main">
-
-    <!-- TOPBAR -->
+  <main class="dashboard-main">
     <header class="topbar">
-
-        <button class="icon-button mobile-menu-button"
-                id="menu-toggle"
-                type="button"
-                aria-label="Open navigation">
-            <i class="bi bi-list"></i>
+      <button
+        class="icon-button mobile-menu-button"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="breadcrumb-line">
+        <a href="index.html">Home</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Study Timer</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="topbar-date" data-current-date></span>
+        <button
+          class="icon-button notification-button"
+          type="button"
+          aria-label="Notifications"
+          data-toast="You're all caught up."
+        >
+          <i class="bi bi-bell"></i>
+          <span class="notification-dot"></span>
         </button>
-
-        <div class="breadcrumb-line">
-            <a href="dashboard.html">Dashboard</a>
-            <i class="bi bi-chevron-right"></i>
-            <span>Study Timer</span>
-        </div>
-
-        <div class="topbar-actions">
-
-            <span class="topbar-date" data-current-date></span>
-
-            <button class="icon-button notification-button"
-                    type="button"
-                    aria-label="Notifications">
-                <i class="bi bi-bell"></i>
-                <span class="notification-dot"></span>
-            </button>
-
-            <details class="profile-menu">
-                <summary>
-                    <span class="avatar">EK</span>
-
-                    <span class="profile-name">
-                        Era Krasniqi
-                        <small>Student</small>
-                    </span>
-
-                    <i class="bi bi-chevron-down"></i>
-                </summary>
-
-                <div class="profile-popover">
-                    <a href="dashboard.html#profile">My profile</a>
-                    <a href="dashboard.html#settings">Settings</a>
-                    <a href="login.html">Log out</a>
-                </div>
-            </details>
-
-        </div>
+        <details class="profile-menu">
+          <summary>
+            <span class="avatar">EK</span>
+            <span class="profile-name">Era Krasniqi<small>Student</small></span>
+            <i class="bi bi-chevron-down"></i>
+          </summary>
+          <div class="profile-popover">
+            <a href="profile.html">My profile</a>
+            <a href="settings.html">Settings</a>
+            <a href="login.html">Log out</a>
+          </div>
+        </details>
+      </div>
     </header>
 
-
-    <!-- STUDY TIMER PAGE -->
     <div class="page-content study-page">
+      <section class="page-heading study-heading">
+        <div>
+          <p class="eyebrow">MAKE EVERY MINUTE COUNT</p>
+          <h1>Study Timer <span>✦</span></h1>
+          <p class="page-subtitle">A little focus now can make a big difference later.</p>
+        </div>
+        <div class="study-heading-note">
+          <i class="bi bi-lightbulb"></i>
+          <span>Stay focused. Take breaks. Repeat.</span>
+        </div>
+      </section>
 
-        <!-- PAGE HEADING -->
-        <section class="page-heading study-heading">
-
+      <section class="timer-layout">
+        <article class="timer-card">
+          <div class="timer-card-top">
             <div>
-                <p class="eyebrow">MAKE EVERY MINUTE COUNT</p>
-
-                <h1>
-                    Study Timer
-                    <span>✦</span>
-                </h1>
-
-                <p class="page-subtitle">
-                    A little focus now can make a big difference later.
-                </p>
+              <p class="eyebrow">YOUR FOCUS SPACE</p>
+              <h2 id="session-title">Time to focus</h2>
             </div>
+            <span class="timer-status" id="timer-status"><span></span> Ready when you are</span>
+          </div>
 
-            <div class="study-heading-note">
-                <i class="bi bi-lightbulb"></i>
-                <span>Stay focused. Take breaks. Repeat.</span>
+          <div class="timer-mode-switch">
+            <button class="mode-button is-selected" type="button" data-mode="focus" aria-pressed="true">
+              <i class="bi bi-book"></i>
+              Focus
+            </button>
+            <button class="mode-button" type="button" data-mode="short" aria-pressed="false">
+              <i class="bi bi-cup-hot"></i>
+              Short Break
+            </button>
+            <button class="mode-button" type="button" data-mode="long" aria-pressed="false">
+              <i class="bi bi-flower1"></i>
+              Long Break
+            </button>
+          </div>
+
+          <div class="timer-display-wrap">
+            <div class="timer-ring" id="timer-ring">
+              <svg class="timer-progress" viewBox="0 0 360 360">
+                <circle class="timer-ring-track" cx="180" cy="180" r="158"></circle>
+                <circle class="timer-ring-value" id="timer-progress" cx="180" cy="180" r="158"></circle>
+              </svg>
+              <div class="timer-center">
+                <span class="timer-kicker" id="timer-kicker">FOCUS SESSION</span>
+                <time class="timer-time" id="timer-time">25:00</time>
+                <span class="timer-caption" id="timer-caption">You've got this.</span>
+              </div>
             </div>
-
-        </section>
-
-
-        <!-- TIMER LAYOUT -->
-        <section class="timer-layout">
-
-            <!-- MAIN TIMER CARD -->
-            <article class="timer-card">
-
-                <div class="timer-card-top">
-
-                    <div>
-                        <p class="eyebrow">YOUR FOCUS SPACE</p>
-                        <h2 id="session-title">Time to focus</h2>
-                    </div>
-
-                    <span class="timer-status" id="timer-status">
-                        <span></span>
-                        Ready when you are
-                    </span>
-
-                </div>
-
-
-                <!-- TIMER MODES -->
-                <div class="timer-mode-switch">
-
-                    <button class="mode-button is-selected"
-                            type="button"
-                            data-mode="focus"
-                            aria-pressed="true">
-                        <i class="bi bi-book"></i>
-                        Focus
-                    </button>
-
-                    <button class="mode-button"
-                            type="button"
-                            data-mode="short"
-                            aria-pressed="false">
-                        <i class="bi bi-cup-hot"></i>
-                        Short Break
-                    </button>
-
-                    <button class="mode-button"
-                            type="button"
-                            data-mode="long"
-                            aria-pressed="false">
-                        <i class="bi bi-flower1"></i>
-                        Long Break
-                    </button>
-
-                </div>
-
-
-                <!-- BIG TIMER DISPLAY -->
-                <div class="timer-display-wrap">
-
-                    <div class="timer-ring" id="timer-ring">
-
-                        <svg class="timer-progress"
-                             viewBox="0 0 360 360">
-
-                            <circle class="timer-ring-track"
-                                    cx="180"
-                                    cy="180"
-                                    r="158">
-                            </circle>
-
-                            <circle class="timer-ring-value"
-                                    id="timer-progress"
-                                    cx="180"
-                                    cy="180"
-                                    r="158">
-                            </circle>
-
-                        </svg>
-
-                        <div class="timer-center">
-
-                            <span class="timer-kicker" id="timer-kicker">
-                                FOCUS SESSION
-                            </span>
-
-                            <time class="timer-time"
-                                  id="timer-time">
-                                25:00
-                            </time>
-
-                            <span class="timer-caption"
-                                  id="timer-caption">
-                                You've got this.
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- TIMER CONTROLS -->
-                <div class="timer-controls">
-
-                    <button class="timer-reset"
-                            id="reset-button"
-                            type="button"
-                            aria-label="Reset timer">
-                        <i class="bi bi-arrow-counterclockwise"></i>
-                    </button>
-
-                    <button class="timer-start"
-                            id="start-button"
-                            type="button">
-                        <i class="bi bi-play-fill"></i>
-                        <span>Start focus</span>
-                    </button>
-
-                    <button class="timer-skip"
-                            id="skip-button"
-                            type="button"
-                            aria-label="Skip session">
-                        <i class="bi bi-skip-forward-fill"></i>
-                    </button>
-
-                </div>
-
-
-                <p class="timer-hint">
-                    <i class="bi bi-info-circle"></i>
-                    Put distractions aside and give this session your full attention.
-                </p>
-
-            </article>
-
-
-            <!-- RIGHT SIDE -->
-            <aside class="timer-side">
-
-
-                <!-- DAILY PROGRESS -->
-                <article class="side-info-card today-card">
-
-                    <div class="side-card-heading">
-
-                        <div class="side-icon green-icon">
-                            <i class="bi bi-trophy"></i>
-                        </div>
-
-                        <span class="eyebrow">TODAY'S PROGRESS</span>
-
-                    </div>
-
-                    <h3>You're building momentum</h3>
-
-                    <div class="focus-count">
-
-                        <strong id="completed-count">0</strong>
-
-                        <span>
-                            focus sessions
-                            <br>
-                            completed today
-                        </span>
-
-                    </div>
-
-                    <div class="mini-progress-track">
-                        <span id="daily-progress"></span>
-                    </div>
-
-                    <p class="progress-note" id="progress-note">
-                        Complete your first focus session to get started.
-                    </p>
-
-                </article>
-
-
-                <!-- POMODORO ROUTINE -->
-                <article class="side-info-card routine-card">
-
-                    <div class="side-card-heading">
-
-                        <div class="side-icon lavender-icon">
-                            <i class="bi bi-clock-history"></i>
-                        </div>
-
-                        <span class="eyebrow">POMODORO ROUTINE</span>
-
-                    </div>
-
-                    <h3>Find your rhythm</h3>
-
-                    <div class="routine-step">
-
-                        <span class="routine-number">01</span>
-
-                        <span>
-                            <strong>Focus</strong>
-                            <small>25 minutes of study</small>
-                        </span>
-
-                        <b>25 min</b>
-
-                    </div>
-
-                    <div class="routine-step">
-
-                        <span class="routine-number">02</span>
-
-                        <span>
-                            <strong>Short break</strong>
-                            <small>Rest and recharge</small>
-                        </span>
-
-                        <b>5 min</b>
-
-                    </div>
-
-                    <div class="routine-step">
-
-                        <span class="routine-number">03</span>
-
-                        <span>
-                            <strong>Long break</strong>
-                            <small>After 4 focus sessions</small>
-                        </span>
-
-                        <b>15 min</b>
-
-                    </div>
-
-                </article>
-
-
-                <!-- REMINDER -->
-                <div class="gentle-reminder">
-
-                    <i class="bi bi-stars"></i>
-
-                    <p>
-                        <strong>Remember</strong>
-                        <br>
-                        Progress is made one focused session at a time.
-                    </p>
-
-                </div>
-
-            </aside>
-
-        </section>
-
-
-        <footer class="dashboard-footer">
-            GradeUP student portal
-            <span>Your personal space to learn and grow.</span>
-        </footer>
-
+          </div>
+
+          <div class="timer-controls">
+            <button class="timer-reset" id="reset-button" type="button" aria-label="Reset timer">
+              <i class="bi bi-arrow-counterclockwise"></i>
+            </button>
+            <button class="timer-start" id="start-button" type="button">
+              <i class="bi bi-play-fill"></i>
+              <span>Start focus</span>
+            </button>
+            <button class="timer-skip" id="skip-button" type="button" aria-label="Skip session">
+              <i class="bi bi-skip-forward-fill"></i>
+            </button>
+          </div>
+
+          <p class="timer-hint">
+            <i class="bi bi-info-circle"></i>
+            Put distractions aside and give this session your full attention.
+          </p>
+        </article>
+
+        <aside class="timer-side">
+          <article class="side-info-card today-card">
+            <div class="side-card-heading">
+              <div class="side-icon green-icon"><i class="bi bi-trophy"></i></div>
+              <span class="eyebrow">TODAY'S PROGRESS</span>
+            </div>
+            <h3>You're building momentum</h3>
+            <div class="focus-count">
+              <strong id="completed-count">0</strong>
+              <span>focus sessions<br>completed today</span>
+            </div>
+            <div class="mini-progress-track"><span id="daily-progress"></span></div>
+            <p class="progress-note" id="progress-note">Complete your first focus session to get started.</p>
+          </article>
+
+          <article class="side-info-card routine-card">
+            <div class="side-card-heading">
+              <div class="side-icon lavender-icon"><i class="bi bi-clock-history"></i></div>
+              <span class="eyebrow">POMODORO ROUTINE</span>
+            </div>
+            <h3>Find your rhythm</h3>
+            <div class="routine-step">
+              <span class="routine-number">01</span>
+              <span><strong>Focus</strong><small>25 minutes of study</small></span>
+              <b>25 min</b>
+            </div>
+            <div class="routine-step">
+              <span class="routine-number">02</span>
+              <span><strong>Short break</strong><small>Rest and recharge</small></span>
+              <b>5 min</b>
+            </div>
+            <div class="routine-step">
+              <span class="routine-number">03</span>
+              <span><strong>Long break</strong><small>After 4 focus sessions</small></span>
+              <b>15 min</b>
+            </div>
+          </article>
+
+          <div class="gentle-reminder">
+            <i class="bi bi-stars"></i>
+            <p><strong>Remember</strong><br>Progress is made one focused session at a time.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="dashboard-footer">
+        GradeUP student portal
+        <span>Your personal space to learn and grow.</span>
+      </footer>
     </div>
+  </main>
 
-</main>
-
-
-<!-- NOTIFICATIONS -->
-<div class="toast-region"
-     id="toast-region"
-     role="status"
-     aria-live="polite">
-</div>
-
-
-<script src="js/dashboard.js"></script>
-<script src="js/timer.js"></script>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="js/dashboard.js"></script>
+  <script src="js/timer.js"></script>
 </body>
 </html>
-
-
-

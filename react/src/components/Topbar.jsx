@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 function Topbar(props) {
+  const portal = props.portal;
   const today = new Date().toLocaleDateString("en", {
     weekday: "short",
     month: "short",
@@ -38,15 +39,16 @@ function Topbar(props) {
         </button>
         <details className="profile-menu">
           <summary>
-            <span className="avatar">EK</span>
+            <span className="avatar">{portal.initials}</span>
             <span className="profile-name">
-              Era Krasniqi<small>Student</small>
+              {portal.name}
+              <small>{portal.role}</small>
             </span>
             <i className="bi bi-chevron-down"></i>
           </summary>
           <div className="profile-popover">
-            <Link to="/profile">My profile</Link>
-            <Link to="/settings">Settings</Link>
+            <Link to={portal.profile}>My profile</Link>
+            <Link to={portal.settings}>Settings</Link>
             <Link to="/login">Log out</Link>
           </div>
         </details>
