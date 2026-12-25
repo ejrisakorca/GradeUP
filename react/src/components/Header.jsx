@@ -9,13 +9,23 @@ function Header() {
         </Link>
         <nav>
           <ul className="nav-links">
-            <li><NavLink to="/">Home</NavLink></li>
-            <li><NavLink to="/about">About Us</NavLink></li>
-            <li><NavLink to="/features">Features</NavLink></li>
-            <li><NavLink to="/contact">Contact</NavLink></li>
+            <li>
+              <NavLink to="/">Home</NavLink>
+            </li>
+            <li>
+              <NavLink to="/about">About Us</NavLink>
+            </li>
+            <li>
+              <NavLink to="/features">Features</NavLink>
+            </li>
+            <li>
+              <NavLink to="/contact">Contact</NavLink>
+            </li>
           </ul>
         </nav>
-        <Link to="/login" className="btn btn-primary">Login</Link>
+        <Link to="/login" className="btn btn-primary">
+          Login
+        </Link>
       </div>
     </header>
   );

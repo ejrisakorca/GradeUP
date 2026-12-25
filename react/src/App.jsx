@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
+import PublicLayout from "./components/PublicLayout.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import WhoWeAre from "./pages/WhoWeAre.jsx";
@@ -10,6 +9,14 @@ import OurVision from "./pages/OurVision.jsx";
 import WhyGradeUP from "./pages/WhyGradeUP.jsx";
 import Features from "./pages/Features.jsx";
 import Contact from "./pages/Contact.jsx";
+import Login from "./pages/Login.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import Grades from "./pages/Grades.jsx";
+import Attendance from "./pages/Attendance.jsx";
+import Assignments from "./pages/Assignments.jsx";
+import Profile from "./pages/Profile.jsx";
+import Calendar from "./pages/Calendar.jsx";
+import Settings from "./pages/Settings.jsx";
 
 function App() {
   const location = useLocation();
@@ -19,9 +26,8 @@ function App() {
   }, [location.pathname]);
 
   return (
-    <>
-      <Header />
-      <Routes>
+    <Routes>
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/about/who-we-are" element={<WhoWeAre />} />
@@ -30,9 +36,17 @@ function App() {
         <Route path="/about/why-gradeup" element={<WhyGradeUP />} />
         <Route path="/features" element={<Features />} />
         <Route path="/contact" element={<Contact />} />
-      </Routes>
-      <Footer />
-    </>
+      </Route>
+
+      <Route path="/login" element={<Login />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/grades" element={<Grades />} />
+      <Route path="/attendance" element={<Attendance />} />
+      <Route path="/assignments" element={<Assignments />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/calendar" element={<Calendar />} />
+      <Route path="/settings" element={<Settings />} />
+    </Routes>
   );
 }
 

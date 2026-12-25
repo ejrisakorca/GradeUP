@@ -35,25 +35,62 @@ function Contact() {
             <div className="card contact-info">
               <h2>Get in touch</h2>
               <ul>
-                <li><i className="bi bi-envelope"></i><span>info@gradeup.example</span></li>
-                <li><i className="bi bi-telephone"></i><span>+383 00 000 000</span></li>
-                <li><i className="bi bi-geo-alt"></i><span>Prishtina, Kosovo</span></li>
-                <li><i className="bi bi-clock"></i><span>Monday - Friday, 09:00 - 16:00</span></li>
+                <li>
+                  <i className="bi bi-envelope"></i>
+                  <span>info@gradeup.example</span>
+                </li>
+                <li>
+                  <i className="bi bi-telephone"></i>
+                  <span>+383 00 000 000</span>
+                </li>
+                <li>
+                  <i className="bi bi-geo-alt"></i>
+                  <span>Prishtina, Kosovo</span>
+                </li>
+                <li>
+                  <i className="bi bi-clock"></i>
+                  <span>Monday - Friday, 09:00 - 16:00</span>
+                </li>
               </ul>
             </div>
 
             <form className="card contact-form" onSubmit={handleSubmit}>
               <label htmlFor="contact-name">Full name</label>
-              <input id="contact-name" type="text" maxLength="80" required value={name} onChange={(event) => setName(event.target.value)} />
+              <input
+                id="contact-name"
+                type="text"
+                maxLength="80"
+                required
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
 
               <label htmlFor="contact-email">Email</label>
-              <input id="contact-email" type="email" maxLength="120" required value={email} onChange={(event) => setEmail(event.target.value)} />
+              <input
+                id="contact-email"
+                type="email"
+                maxLength="120"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
 
               <label htmlFor="contact-message">Message</label>
-              <textarea id="contact-message" rows="5" maxLength="1000" required value={message} onChange={(event) => setMessage(event.target.value)}></textarea>
+              <textarea
+                id="contact-message"
+                rows="5"
+                maxLength="1000"
+                required
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+              ></textarea>
 
-              <p className={error ? "contact-status error" : "contact-status"} role="status">{status}</p>
-              <button className="btn btn-primary" type="submit">Send message</button>
+              <p className={error ? "contact-status error" : "contact-status"} role="status">
+                {status}
+              </p>
+              <button className="btn btn-primary" type="submit">
+                Send message
+              </button>
             </form>
           </div>
         </div>
