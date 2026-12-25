@@ -1,3 +1,4 @@
+.who-main {
 .about-detail {
   position: relative;
   overflow: hidden;
@@ -353,4 +354,5 @@
   .journey-section {
     padding: var(--space-4);
   }
+}
 }
