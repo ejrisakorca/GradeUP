@@ -731,4 +731,15 @@ body[data-page="study-timer"] {
     .gentle-reminder {
         grid-column: auto;
     }
+    /* Use the same typography as GradeUP Dashboard */
+
+body[data-page="study-timer"] {
+    font-family: 'Inter', sans-serif;
 }
+}
+
+body[data-page="study-timer"] button,
+body[data-page="study-timer"] input {
+    font-family: 'Inter', sans-serif;
+}
+
