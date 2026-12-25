@@ -11,7 +11,7 @@ const team = [
 
 function WhoWeAre() {
   return (
-    <main>
+    <main className="who-main">
       <section className="about-detail who-page">
         <div className="detail-blob detail-blob-one"></div>
         <div className="detail-blob detail-blob-two"></div>
