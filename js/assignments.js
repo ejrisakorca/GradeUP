@@ -1,4 +1,3 @@
-// Student assignments: show, add, complete, and delete assignments.
 function startAssignments() {
   const app = window.GradeUP;
   const key = "gradeup.assignments.v1";
@@ -6,7 +5,9 @@ function startAssignments() {
   let assignments = app.readStorage(key, app.createSampleAssignments());
   let selectedId = "";
 
-  function get(id) { return document.getElementById(id); }
+  function get(id) {
+    return document.getElementById(id);
+  }
   function findAssignment(id) {
     for (let i = 0; i < assignments.length; i++) {
       if (assignments[i].id === id) return assignments[i];
@@ -21,15 +22,20 @@ function startAssignments() {
       if (status === "completed") completed++;
       else if (status === "overdue") overdue++;
       else pending++;
-      html += "<tr><td><strong>" + app.escapeHTML(item.title) + "</strong><small>" +
-        app.escapeHTML(item.subject) + "</small></td><td>" + app.escapeHTML(item.teacher) +
-        "</td><td>" + app.formatDate(item.due) + "</td><td>" + status +
-        '</td><td><input type="checkbox" data-done="' + item.id + '"' +
+      html += '<tr><td><div class="assignment-title-cell"><strong>' + app.escapeHTML(item.title) +
+        "</strong><small>" + app.escapeHTML(item.subject) + "</small></div></td>" +
+        '<td data-label="Teacher">' + app.escapeHTML(item.teacher) + "</td>" +
+        '<td data-label="Assigned">' + app.formatDate(item.assigned) + "</td>" +
+        '<td data-label="Due date">' + app.formatDate(item.due) + "</td>" +
+        '<td data-label="Priority">' + app.escapeHTML(item.priority) + "</td>" +
+        '<td data-label="Status">' + status + "</td>" +
+        '<td data-label="Done"><input type="checkbox" data-done="' + item.id + '"' +
         (status === "completed" ? " checked" : "") + ' aria-label="Mark complete"></td>' +
         '<td><button type="button" data-view="' + item.id + '">View</button></td></tr>';
     }
     get("assignment-rows").innerHTML = html;
     get("assignment-empty").classList.toggle("d-none", assignments.length > 0);
+    get("assignment-result-count").textContent = assignments.length + " assignments";
     get("total-count").textContent = assignments.length;
     get("pending-count").textContent = pending;
     get("completed-count").textContent = completed;
@@ -59,7 +65,9 @@ function startAssignments() {
     get("assignment-dialog").showModal();
   }
 
-  get("add-assignment-button").addEventListener("click", function () { openForm(null); });
+  get("add-assignment-button").addEventListener("click", function () {
+    openForm(null);
+  });
   get("assignment-rows").addEventListener("click", function (event) {
     const id = event.target.getAttribute("data-view");
     if (!id) return;
@@ -76,14 +84,20 @@ function startAssignments() {
     const id = event.target.getAttribute("data-done");
     if (!id) return;
     const item = findAssignment(id);
-    if (item) { item.status = event.target.checked ? "completed" : "pending"; save(); }
+    if (item) {
+      item.status = event.target.checked ? "completed" : "pending";
+      save();
+    }
   });
   get("assignment-form").addEventListener("submit", function (event) {
     event.preventDefault();
     const assigned = get("assignment-assigned").value;
     const due = get("assignment-due").value;
     if (!this.reportValidity()) return;
-    if (due < assigned) { get("assignment-error").textContent = "Due date must follow assigned date."; return; }
+    if (due < assigned) {
+      get("assignment-error").textContent = "Due date must follow assigned date.";
+      return;
+    }
     const oldItem = findAssignment(get("assignment-id").value);
     const file = get("assignment-attachment").files[0];
     const item = {
@@ -103,11 +117,17 @@ function startAssignments() {
   });
   get("edit-assignment-button").addEventListener("click", function () {
     const item = findAssignment(selectedId);
-    if (item) { get("assignment-details-dialog").close(); openForm(item); }
+    if (item) {
+      get("assignment-details-dialog").close();
+      openForm(item);
+    }
   });
   get("complete-assignment-button").addEventListener("click", function () {
     const item = findAssignment(selectedId);
-    if (item) { item.status = item.status === "completed" ? "pending" : "completed"; save(); }
+    if (item) {
+      item.status = item.status === "completed" ? "pending" : "completed";
+      save();
+    }
     get("assignment-details-dialog").close();
   });
   get("delete-assignment-button").addEventListener("click", function () {
