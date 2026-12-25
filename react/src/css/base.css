@@ -32,7 +32,9 @@ ul {
   list-style: none;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   line-height: 1.2;
   font-weight: 700;
 }
@@ -76,7 +78,9 @@ h1, h2, h3 {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background var(--transition), transform var(--transition);
+  transition:
+    background var(--transition),
+    transform var(--transition);
 }
 
 .btn:hover {
@@ -109,7 +113,9 @@ h1, h2, h3 {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: var(--space-4);
-  transition: box-shadow var(--transition), transform var(--transition);
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
 }
 
 .card:hover {
@@ -140,8 +146,15 @@ h1, h2, h3 {
   color: var(--status-danger);
 }
 
-.icon-calendar    { color: var(--icon-calendar); }
-.icon-assignments { color: var(--icon-assignments); }
-.icon-grades      { color: var(--icon-grades); }
-.icon-attendance  { color: var(--icon-attendance); }
-
+.icon-calendar {
+  color: var(--icon-calendar);
+}
+.icon-assignments {
+  color: var(--icon-assignments);
+}
+.icon-grades {
+  color: var(--icon-grades);
+}
+.icon-attendance {
+  color: var(--icon-attendance);
+}

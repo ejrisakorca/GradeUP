@@ -22,15 +22,20 @@ function startAssignments() {
       if (status === "completed") completed++;
       else if (status === "overdue") overdue++;
       else pending++;
-      html += "<tr><td><strong>" + app.escapeHTML(item.title) + "</strong><small>" +
-        app.escapeHTML(item.subject) + "</small></td><td>" + app.escapeHTML(item.teacher) +
-        "</td><td>" + app.formatDate(item.due) + "</td><td>" + status +
-        '</td><td><input type="checkbox" data-done="' + item.id + '"' +
+      html += '<tr><td><div class="assignment-title-cell"><strong>' + app.escapeHTML(item.title) +
+        "</strong><small>" + app.escapeHTML(item.subject) + "</small></div></td>" +
+        '<td data-label="Teacher">' + app.escapeHTML(item.teacher) + "</td>" +
+        '<td data-label="Assigned">' + app.formatDate(item.assigned) + "</td>" +
+        '<td data-label="Due date">' + app.formatDate(item.due) + "</td>" +
+        '<td data-label="Priority">' + app.escapeHTML(item.priority) + "</td>" +
+        '<td data-label="Status">' + status + "</td>" +
+        '<td data-label="Done"><input type="checkbox" data-done="' + item.id + '"' +
         (status === "completed" ? " checked" : "") + ' aria-label="Mark complete"></td>' +
         '<td><button type="button" data-view="' + item.id + '">View</button></td></tr>';
     }
     get("assignment-rows").innerHTML = html;
     get("assignment-empty").classList.toggle("d-none", assignments.length > 0);
+    get("assignment-result-count").textContent = assignments.length + " assignments";
     get("total-count").textContent = assignments.length;
     get("pending-count").textContent = pending;
     get("completed-count").textContent = completed;
