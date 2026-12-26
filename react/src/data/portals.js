@@ -13,6 +13,7 @@ export const studentPortal = {
     { to: "/calendar", label: "Calendar", icon: "bi bi-calendar3" },
     { to: "/assignments", label: "Assignments", icon: "bi bi-journal-check" },
     { to: "/grades", label: "Grades", icon: "bi bi-bar-chart-line" },
+    { to: "/exams", label: "Exams", icon: "bi bi-pencil-square" },
     { to: "/attendance", label: "Attendance", icon: "bi bi-check2-circle" },
     { to: "/timer", label: "Study Timer", icon: "bi bi-stopwatch" },
     { to: "/study-materials", label: "Study Materials", icon: "bi bi-book-half" },

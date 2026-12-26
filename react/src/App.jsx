@@ -12,6 +12,7 @@ import Contact from "./pages/Contact.jsx";
 import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Grades from "./pages/Grades.jsx";
+import Exams from "./pages/Exams.jsx";
 import Attendance from "./pages/Attendance.jsx";
 import Assignments from "./pages/Assignments.jsx";
 import Profile from "./pages/Profile.jsx";
@@ -54,6 +55,7 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/grades" element={<Grades />} />
+      <Route path="/exams" element={<Exams />} />
       <Route path="/attendance" element={<Attendance />} />
       <Route path="/assignments" element={<Assignments />} />
       <Route path="/profile" element={<Profile />} />
