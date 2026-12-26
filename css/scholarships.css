@@ -1,830 +1,933 @@
 
+
 /* =========================================
    GRADEUP - SCHOLARSHIPS & OPPORTUNITIES
+   Uses the existing Dashboard design system
 ========================================= */
 
 body[data-page="scholarships"] {
-    --page-accent: var(--green);
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-page);
 }
 
-.scholarships-page {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 28px 32px 40px;
+/* Page heading */
+
+body[data-page="scholarships"] .scholarships-heading {
+  margin-bottom: 23px;
 }
 
-/* PAGE HEADER */
+body[data-page="scholarships"] .scholarships-heading h1 {
+  max-width: 650px;
+}
 
-.scholarships-heading {
-    display: flex;
-    justify-content: space-between;
+/* Intro banner */
+
+body[data-page="scholarships"] .scholarship-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 205px;
+  margin-bottom: 24px;
+  padding: 30px 36px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: #fff;
+  background: var(--navy);
+  box-shadow: var(--shadow);
+}
+
+body[data-page="scholarships"] .scholarship-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 590px;
+}
+
+body[data-page="scholarships"] .banner-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 13px;
+  color: #b9d9c2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+body[data-page="scholarships"] .banner-label i {
+  font-size: 13px;
+}
+
+body[data-page="scholarships"] .scholarship-banner h2 {
+  margin: 0 0 9px;
+  color: #fff;
+  font-size: clamp(22px, 2.4vw, 29px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+body[data-page="scholarships"] .scholarship-banner p {
+  max-width: 470px;
+  margin: 0 0 17px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+body[data-page="scholarships"] .banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b9d9c2;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+body[data-page="scholarships"] .banner-link:hover {
+  color: #fff;
+}
+
+body[data-page="scholarships"] .banner-decoration {
+  position: absolute;
+  top: 0;
+  right: 7%;
+  display: grid;
+  place-items: center;
+  width: 230px;
+  height: 100%;
+  pointer-events: none;
+}
+
+body[data-page="scholarships"] .banner-icon-circle {
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  color: #c5e0cb;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 0 0 17px rgba(255, 255, 255, 0.025),
+    0 0 0 35px rgba(255, 255, 255, 0.018);
+}
+
+body[data-page="scholarships"] .banner-icon-circle i {
+  font-size: 58px;
+}
+
+body[data-page="scholarships"] .decoration-star {
+  position: absolute;
+  color: #c5e0cb;
+}
+
+body[data-page="scholarships"] .star-one {
+  top: 35px;
+  right: 25px;
+  font-size: 24px;
+}
+
+body[data-page="scholarships"] .star-two {
+  bottom: 32px;
+  left: 25px;
+  font-size: 30px;
+}
+
+/* Overview cards */
+
+body[data-page="scholarships"] .scholarship-overview {
+  margin-bottom: 24px;
+}
+
+body[data-page="scholarships"] .scholarship-metric {
+  min-height: 140px;
+}
+
+body[data-page="scholarships"] .scholarship-metric > strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main sections */
+
+body[data-page="scholarships"] .scholarship-section {
+  margin-bottom: 23px;
+}
+
+body[data-page="scholarships"] .scholarship-section > .panel-card {
+  min-width: 0;
+}
+
+body[data-page="scholarships"] .opportunities-heading {
+  margin-bottom: 20px;
+}
+
+body[data-page="scholarships"] .opportunities-heading h2 {
+  font-size: 17px;
+}
+
+body[data-page="scholarships"] .section-counter {
+  padding: 6px 10px;
+  border-radius: 20px;
+  color: var(--green);
+  background: var(--green-soft);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Category filters */
+
+body[data-page="scholarships"] .opportunity-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 17px;
+}
+
+body[data-page="scholarships"] .category-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+body[data-page="scholarships"] .category-btn i {
+  font-size: 12px;
+}
+
+body[data-page="scholarships"] .category-btn:hover {
+  border-color: #c5d6c9;
+  color: var(--green);
+  background: #f7faf6;
+}
+
+body[data-page="scholarships"] .category-btn.active {
+  border-color: var(--navy);
+  color: #fff;
+  background: var(--navy);
+}
+
+/* Search and filters */
+
+body[data-page="scholarships"] .opportunities-toolbar {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) 160px 160px;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+body[data-page="scholarships"] .opportunity-search {
+  position: relative;
+  display: block;
+}
+
+body[data-page="scholarships"] .opportunity-search > i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: #899493;
+  font-size: 12px;
+  transform: translateY(-50%);
+}
+
+body[data-page="scholarships"] .opportunity-search input {
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 12px 9px 35px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  color: var(--text);
+  background: #fff;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+body[data-page="scholarships"] .opportunity-search input:focus {
+  border-color: #9ab8a2;
+  box-shadow: 0 0 0 3px rgba(46, 107, 82, 0.1);
+}
+
+body[data-page="scholarships"] .opportunity-select {
+  min-height: 39px;
+  border-color: var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  box-shadow: none;
+}
+
+body[data-page="scholarships"] .opportunity-select:focus {
+  border-color: #9ab8a2;
+  box-shadow: 0 0 0 3px rgba(46, 107, 82, 0.1);
+}
+
+/* Featured opportunity */
+
+body[data-page="scholarships"] .featured-opportunity {
+  margin-bottom: 24px;
+}
+
+body[data-page="scholarships"] .featured-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 20px 22px;
+  overflow: hidden;
+  border: 1px solid #dce8de;
+  border-radius: 13px;
+  background: #f2f7f1;
+}
+
+body[data-page="scholarships"] .featured-card-content {
+  min-width: 0;
+  flex: 1;
+}
+
+body[data-page="scholarships"] .featured-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+
+body[data-page="scholarships"] .featured-card h3 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 750;
+}
+
+body[data-page="scholarships"] .featured-card p {
+  max-width: 600px;
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+body[data-page="scholarships"] .featured-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+body[data-page="scholarships"] .featured-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+body[data-page="scholarships"] .featured-details i {
+  color: var(--green);
+}
+
+body[data-page="scholarships"] .featured-action {
+  flex: 0 0 auto;
+}
+
+/* Results heading */
+
+body[data-page="scholarships"] .opportunities-results-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+body[data-page="scholarships"] .opportunities-results-heading h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+body[data-page="scholarships"] .opportunities-results-heading span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* Opportunity cards */
+
+body[data-page="scholarships"] .opportunities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+body[data-page="scholarships"] .opportunity-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 220px;
+  padding: 17px;
+  border: 1px solid rgba(21, 51, 60, 0.08);
+  border-radius: 13px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+body[data-page="scholarships"] .opportunity-card:hover {
+  transform: translateY(-2px);
+  border-color: #d5e2d7;
+  box-shadow: var(--shadow-hover);
+}
+
+body[data-page="scholarships"] .opportunity-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+body[data-page="scholarships"] .opportunity-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #496b80;
+  background: #eaf1f6;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+body[data-page="scholarships"] .opportunity-type.type-scholarship {
+  color: #28714a;
+  background: #e6f3e9;
+}
+
+body[data-page="scholarships"] .opportunity-type.type-internship {
+  color: #496b80;
+  background: #eaf1f6;
+}
+
+body[data-page="scholarships"] .opportunity-type.type-exchange {
+  color: #63558c;
+  background: #eeeafb;
+}
+
+body[data-page="scholarships"] .opportunity-type.type-competition {
+  color: #9a6419;
+  background: #fff0dc;
+}
+
+body[data-page="scholarships"] .opportunity-type.type-workshop {
+  color: #8a5a78;
+  background: #f6eaf2;
+}
+
+body[data-page="scholarships"] .opportunity-type.type-volunteering {
+  color: #28756e;
+  background: #e4f3ef;
+}
+
+body[data-page="scholarships"] .save-opportunity {
+  display: inline-grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: #fff;
+  font-size: 13px;
+  transition: all 160ms ease;
+}
+
+body[data-page="scholarships"] .save-opportunity:hover,
+body[data-page="scholarships"] .save-opportunity.is-saved {
+  border-color: #c9dfce;
+  color: var(--green);
+  background: #edf6ef;
+}
+
+body[data-page="scholarships"] .opportunity-card h3 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+body[data-page="scholarships"] .opportunity-card-description {
+  display: -webkit-box;
+  min-height: 34px;
+  margin: 0 0 13px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+body[data-page="scholarships"] .opportunity-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f0f1ed;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+body[data-page="scholarships"] .opportunity-card-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+body[data-page="scholarships"] .opportunity-card-details i {
+  color: var(--green);
+  font-size: 11px;
+}
+
+body[data-page="scholarships"] .opportunity-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+body[data-page="scholarships"] .deadline-label {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+body[data-page="scholarships"] .deadline-label strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+body[data-page="scholarships"] .opportunity-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 7px 10px;
+  border: 1px solid var(--navy);
+  border-radius: 7px;
+  color: #fff;
+  background: var(--navy);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background 160ms ease;
+}
+
+body[data-page="scholarships"] .opportunity-btn:hover {
+  color: #fff;
+  background: var(--navy-hover);
+}
+
+/* Empty state */
+
+body[data-page="scholarships"] .opportunities-empty[hidden] {
+  display: none !important;
+}
+
+body[data-page="scholarships"] .opportunities-empty {
+  padding: 30px 15px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: #fbfaf7;
+}
+
+body[data-page="scholarships"] .opportunities-empty i {
+  color: var(--green);
+}
+
+/* Saved opportunities */
+
+body[data-page="scholarships"] .saved-opportunities {
+  display: grid;
+  gap: 9px;
+}
+
+body[data-page="scholarships"] .saved-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+body[data-page="scholarships"] .saved-item-info {
+  min-width: 0;
+}
+
+body[data-page="scholarships"] .saved-item-info strong {
+  display: block;
+  overflow: hidden;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="scholarships"] .saved-item-info small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+body[data-page="scholarships"] .saved-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+
+body[data-page="scholarships"] .saved-item-actions button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text-muted);
+  background: #fff;
+  font-size: 12px;
+}
+
+body[data-page="scholarships"] .saved-item-actions button:hover {
+  color: var(--green);
+  border-color: #c9dfce;
+  background: #f2f7f1;
+}
+
+body[data-page="scholarships"] .saved-empty {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: #fbfaf7;
+}
+
+body[data-page="scholarships"] .saved-empty i {
+  color: var(--green);
+  font-size: 18px;
+}
+
+body[data-page="scholarships"] .saved-empty p {
+  margin: 0;
+  font-size: 10px;
+}
+
+/* Application tracker */
+
+body[data-page="scholarships"] .application-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+body[data-page="scholarships"] .application-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+body[data-page="scholarships"] .application-table th {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  background: #faf9f6;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+body[data-page="scholarships"] .application-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #f0f1ed;
+  color: var(--text);
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+body[data-page="scholarships"] .application-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+body[data-page="scholarships"] .application-name {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+body[data-page="scholarships"] .application-status {
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  background: #fff;
+  font-family: inherit;
+  font-size: 9px;
+}
+
+body[data-page="scholarships"] .application-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid #f1c7c3;
+  border-radius: 7px;
+  color: var(--status-danger);
+  background: #fff;
+}
+
+body[data-page="scholarships"] .application-remove:hover {
+  background: #fff6f5;
+}
+
+body[data-page="scholarships"] .table-empty {
+  padding: 24px 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Opportunity dialog */
+
+body[data-page="scholarships"] .opportunity-dialog {
+  width: min(590px, calc(100vw - 28px));
+  max-height: min(88vh, 850px);
+  padding: 23px;
+  overflow-y: auto;
+}
+
+body[data-page="scholarships"] .opportunity-dialog .dialog-heading {
+  align-items: flex-start;
+}
+
+body[data-page="scholarships"] .opportunity-dialog .dialog-heading h2 {
+  max-width: 430px;
+  line-height: 1.35;
+}
+
+body[data-page="scholarships"] .opportunity-dialog .details-content {
+  margin: 18px 0;
+}
+
+body[data-page="scholarships"] .dialog-description {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+body[data-page="scholarships"] .dialog-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body[data-page="scholarships"] .dialog-info-box {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfaf7;
+}
+
+body[data-page="scholarships"] .dialog-info-box small {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+body[data-page="scholarships"] .dialog-info-box strong {
+  color: var(--navy);
+  font-size: 11px;
+}
+
+body[data-page="scholarships"] .dialog-note {
+  padding: 11px 12px;
+  border-left: 3px solid #9ab8a2;
+  border-radius: 0 7px 7px 0;
+  color: var(--text-muted);
+  background: #f2f7f1;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+body[data-page="scholarships"] .dialog-actions {
+  flex-wrap: wrap;
+}
+
+/* Toast */
+
+body[data-page="scholarships"] .scholarship-toast {
+  position: fixed;
+  z-index: 2100;
+  right: 22px;
+  bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--navy);
+  background: #fff;
+  box-shadow: var(--shadow-hover);
+  font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  body[data-page="scholarships"] .scholarship-banner {
+    padding-right: 25px;
+    padding-left: 25px;
+  }
+
+  body[data-page="scholarships"] .banner-decoration {
+    right: 2%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body[data-page="scholarships"] .scholarship-banner {
+    min-height: 190px;
+    padding: 24px;
+  }
+
+  body[data-page="scholarships"] .banner-decoration {
+    right: -45px;
+    opacity: 0.55;
+  }
+
+  body[data-page="scholarships"] .banner-icon-circle {
+    width: 105px;
+    height: 105px;
+  }
+
+  body[data-page="scholarships"] .banner-icon-circle i {
+    font-size: 43px;
+  }
+
+  body[data-page="scholarships"] .opportunities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="scholarships"] .opportunities-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body[data-page="scholarships"] .opportunity-search {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="scholarships"] .featured-card {
     align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 26px;
-}
-
-.scholarships-heading h1 {
-    color: var(--navy);
-    font-size: 28px;
-    font-weight: 750;
-    margin: 0 0 7px;
-    letter-spacing: -0.7px;
-}
-
-.scholarships-heading p {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin: 0;
-    line-height: 1.6;
-}
-
-.scholarships-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--green);
-    font-size: 11px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    margin-bottom: 10px;
-}
-
-/* HERO SECTION */
-
-.opportunities-hero {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    padding: 32px 36px;
-    margin-bottom: 25px;
-    border-radius: 22px;
-    background: linear-gradient(120deg, #142d3d, #1d4650);
-    color: #ffffff;
-}
-
-.opportunities-hero::after {
-    content: "";
-    position: absolute;
-    width: 260px;
-    height: 260px;
-    right: 10%;
-    top: -150px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.opportunities-hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 620px;
-}
-
-.opportunities-hero h2 {
-    font-size: 25px;
-    font-weight: 750;
-    line-height: 1.3;
-    margin: 0 0 12px;
-}
-
-.opportunities-hero p {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 0;
-}
-
-.opportunities-hero-icon {
-    position: relative;
-    z-index: 1;
-    width: 100px;
-    height: 100px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 25px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #b9e4ce;
-    font-size: 45px;
-}
-
-/* STATISTICS */
-
-.opportunity-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 30px;
-}
-
-.opportunity-stat {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 19px 20px;
-    background: var(--bg-card, #ffffff);
-    border: 1px solid var(--border, #e9eceb);
-    border-radius: 17px;
-    box-shadow: var(--shadow, 0 4px 15px rgba(20, 45, 61, 0.04));
-}
-
-.opportunity-stat-icon {
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    border-radius: 14px;
-    background: var(--green-soft, #e8f4ed);
-    color: var(--green, #39845c);
-    font-size: 20px;
-}
-
-.opportunity-stat h3 {
-    color: var(--navy);
-    font-size: 23px;
-    font-weight: 750;
-    margin: 0 0 3px;
-}
-
-.opportunity-stat p {
-    color: var(--text-muted);
-    font-size: 12px;
-    margin: 0;
-}
-
-/* SECTION HEADINGS */
-
-.opportunities-section {
-    margin-bottom: 32px;
-}
-
-.opportunities-section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 17px;
-}
-
-.opportunities-section-header h2 {
-    color: var(--navy);
-    font-size: 19px;
-    font-weight: 750;
-    margin: 0;
-}
-
-.opportunities-section-header p {
-    color: var(--text-muted);
-    font-size: 12px;
-    margin: 5px 0 0;
-}
-
-/* FILTER TOOLBAR */
-
-.materials-toolbar,
-.opportunities-toolbar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.opportunity-search {
-    position: relative;
-    flex: 1;
-    min-width: 220px;
-}
-
-.opportunity-search i {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #929c9a;
-    font-size: 16px;
-}
-
-.opportunity-search input {
-    width: 100%;
-    height: 45px;
-    padding: 0 15px 0 43px;
-    border: 1px solid var(--border, #e5e9e7);
-    border-radius: 12px;
-    background: var(--bg-card, #ffffff);
-    color: var(--navy);
-    font-family: var(--font, inherit);
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.opportunity-search input:focus,
-.opportunity-filter select:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(57, 132, 92, 0.1);
-}
-
-.opportunity-filter select {
-    height: 45px;
-    min-width: 145px;
-    padding: 0 35px 0 13px;
-    border: 1px solid var(--border, #e5e9e7);
-    border-radius: 12px;
-    background: var(--bg-card, #ffffff);
-    color: var(--navy);
-    font-family: var(--font, inherit);
-    font-size: 13px;
-    outline: none;
-    cursor: pointer;
-}
-
-/* CATEGORY FILTERS */
-
-.opportunity-categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 22px;
-}
-
-.category-btn {
-    padding: 9px 16px;
-    border: 1px solid var(--border, #e5e9e7);
-    border-radius: 30px;
-    background: var(--bg-card, #ffffff);
-    color: var(--text-muted);
-    font-family: var(--font, inherit);
-    font-size: 12px;
-    font-weight: 650;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.category-btn:hover {
-    border-color: var(--green);
-    color: var(--green);
-}
-
-.category-btn.active {
-    background: var(--green);
-    border-color: var(--green);
-    color: #ffffff;
-}
-
-/* FEATURED OPPORTUNITY */
-
-.featured-opportunity {
-    margin-bottom: 25px;
-}
-
-.featured-card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    padding: 24px 27px;
-    border: 1px solid #dcebe1;
-    border-radius: 18px;
-    background: linear-gradient(110deg, #f0f8f2, #ffffff);
-}
-
-.featured-card-content {
-    flex: 1;
-}
-
-.featured-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #39845c;
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-}
-
-.featured-card h3 {
-    color: var(--navy);
-    font-size: 19px;
-    font-weight: 750;
-    margin: 0 0 8px;
-}
-
-.featured-card p {
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0 0 13px;
-}
-
-.featured-card .featured-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    color: var(--text-muted);
-    font-size: 11px;
-}
-
-.featured-card .featured-details span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-/* OPPORTUNITY GRID */
-
-.opportunities-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.opportunity-card {
-    display: flex;
     flex-direction: column;
-    min-width: 0;
-    padding: 21px;
-    border: 1px solid var(--border, #e9eceb);
-    border-radius: 17px;
-    background: var(--bg-card, #ffffff);
-    box-shadow: var(--shadow, 0 4px 15px rgba(20, 45, 61, 0.04));
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+  }
 
-.opportunity-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(20, 45, 61, 0.09);
-}
-
-.opportunity-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 17px;
-}
-
-.opportunity-type-icon {
-    width: 43px;
-    height: 43px;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
-    background: var(--green-soft, #e8f4ed);
-    color: var(--green);
-    font-size: 19px;
-}
-
-.opportunity-type {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 10px;
-    border-radius: 20px;
-    background: #edf5ef;
-    color: #39845c;
-    font-size: 10px;
-    font-weight: 750;
-}
-
-.save-opportunity {
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--border, #e5e9e7);
-    border-radius: 50%;
-    background: #ffffff;
-    color: #8c9995;
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.save-opportunity:hover,
-.save-opportunity.saved {
-    color: #39845c;
-    border-color: #b9d9c4;
-    background: #edf7f0;
-}
-
-.opportunity-card h3 {
-    color: var(--navy);
-    font-size: 16px;
-    font-weight: 750;
-    line-height: 1.4;
-    margin: 0 0 8px;
-}
-
-.opportunity-card-description {
-    color: var(--text-muted);
-    font-size: 12px;
-    line-height: 1.7;
-    margin: 0 0 17px;
-}
-
-.opportunity-card-details {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    padding: 13px 0;
-    border-top: 1px solid var(--border, #edf0ee);
-    border-bottom: 1px solid var(--border, #edf0ee);
-}
-
-.opportunity-card-details span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--text-muted);
-    font-size: 11px;
-}
-
-.opportunity-card-details i {
-    color: var(--green);
-    font-size: 13px;
-}
-
-.opportunity-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 16px;
-}
-
-.deadline-label {
-    color: var(--text-muted);
-    font-size: 10px;
-}
-
-.deadline-label strong {
-    display: block;
-    color: var(--navy);
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-/* BUTTONS */
-
-.opportunity-btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 7px;
-    padding: 10px 15px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--green);
-    color: #ffffff;
-    font-family: var(--font, inherit);
-    font-size: 11px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-}
-
-.opportunity-btn:hover {
-    background: var(--green-active, #286c48);
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
-.opportunity-btn-outline {
-    border: 1px solid var(--border, #e5e9e7);
-    background: #ffffff;
-    color: var(--navy);
-}
-
-.opportunity-btn-outline:hover {
-    border-color: var(--green);
-    background: var(--green-soft);
-    color: var(--green);
-}
-
-/* SAVED OPPORTUNITIES */
-
-.saved-opportunities {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.saved-opportunity-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 15px;
-    border: 1px solid var(--border, #e9eceb);
-    border-radius: 14px;
-    background: var(--bg-card, #ffffff);
-}
-
-.saved-opportunity-item h4 {
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 700;
-    margin: 0 0 5px;
-}
-
-.saved-opportunity-item p {
-    color: var(--text-muted);
-    font-size: 11px;
-    margin: 0;
-}
-
-/* APPLICATION TRACKER */
-
-.application-table-wrapper {
-    overflow-x: auto;
-    border: 1px solid var(--border, #e9eceb);
-    border-radius: 15px;
-    background: var(--bg-card, #ffffff);
-}
-
-.application-table {
+  body[data-page="scholarships"] .featured-action {
     width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
+  }
 
-.application-table th {
-    padding: 15px 17px;
-    background: #f7f9f7;
-    color: var(--text-muted);
-    font-size: 10px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-}
-
-.application-table td {
-    padding: 16px 17px;
-    border-top: 1px solid var(--border, #edf0ee);
-    color: var(--navy);
-    font-size: 12px;
-}
-
-.application-status {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 10px;
-    border-radius: 20px;
-    background: #edf5ef;
-    color: #39845c;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.application-status.pending {
-    background: #fff5df;
-    color: #a97819;
-}
-
-.application-status.submitted {
-    background: #eaf1fc;
-    color: #4773b5;
-}
-
-/* EMPTY STATE */
-
-.opportunities-empty {
-    display: none;
-    text-align: center;
-    padding: 45px 20px;
-    border: 1px dashed var(--border, #dfe5e1);
-    border-radius: 17px;
-    background: var(--bg-card, #ffffff);
-}
-
-.opportunities-empty.show {
-    display: block;
-}
-
-.opportunities-empty i {
-    color: #9aaba1;
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.opportunities-empty h3 {
-    color: var(--navy);
-    font-size: 16px;
-    margin: 0 0 7px;
-}
-
-.opportunities-empty p {
-    color: var(--text-muted);
-    font-size: 12px;
-    margin: 0;
-}
-
-/* MODAL */
-
-.opportunity-dialog {
-    width: min(540px, calc(100% - 30px));
-    max-height: 85vh;
-    padding: 0;
-    border: none;
-    border-radius: 20px;
-    background: #ffffff;
-    color: var(--navy);
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
-}
-
-.opportunity-dialog::backdrop {
-    background: rgba(15, 30, 38, 0.55);
-    backdrop-filter: blur(3px);
-}
-
-.opportunity-dialog-content {
-    padding: 27px;
-    overflow-y: auto;
-}
-
-.dialog-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.dialog-header h2 {
-    color: var(--navy);
-    font-size: 21px;
-    font-weight: 750;
-    margin: 0;
-}
-
-.close-dialog {
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: #f1f4f2;
-    color: var(--navy);
-    cursor: pointer;
-}
-
-.dialog-description {
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.dialog-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-/* TOAST */
-
-.scholarship-toast {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 19px;
-    border-radius: 12px;
-    background: var(--navy);
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 8px 25px rgba(20, 45, 61, 0.2);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: all 0.25s ease;
-}
-
-.scholarship-toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.scholarship-toast i {
-    color: #a8dfbd;
-    font-size: 17px;
-}
-
-/* DEMO LABEL */
-
-.demo-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 9px;
-    border-radius: 20px;
-    background: #fff5df;
-    color: #99701d;
-    font-size: 9px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 1100px) {
-    .opportunities-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 768px) {
-    .scholarships-page {
-        padding: 22px 18px 35px;
-    }
-
-    .scholarships-heading {
-        flex-direction: column;
-    }
-
-    .opportunities-hero {
-        padding: 25px;
-    }
-
-    .opportunities-hero h2 {
-        font-size: 21px;
-    }
-
-    .opportunities-hero-icon {
-        width: 75px;
-        height: 75px;
-        font-size: 32px;
-    }
-
-    .opportunity-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .opportunities-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .saved-opportunities {
-        grid-template-columns: 1fr;
-    }
-
-    .opportunities-toolbar {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .opportunity-search,
-    .opportunity-filter select {
-        width: 100%;
-    }
+  body[data-page="scholarships"] .featured-action .btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-    .scholarships-page {
-        padding: 18px 13px 30px;
-    }
+  body[data-page="scholarships"] .scholarship-banner {
+    padding: 21px 18px;
+  }
 
-    .opportunities-hero {
-        padding: 21px;
-    }
+  body[data-page="scholarships"] .scholarship-banner p {
+    max-width: 270px;
+  }
 
-    .opportunities-hero-icon {
-        display: none;
-    }
+  body[data-page="scholarships"] .banner-decoration {
+    right: -100px;
+    opacity: 0.35;
+  }
 
-    .opportunities-section-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+  body[data-page="scholarships"] .opportunities-toolbar {
+    grid-template-columns: 1fr;
+  }
 
-    .featured-card {
-        padding: 20px;
-    }
+  body[data-page="scholarships"] .opportunity-search {
+    grid-column: auto;
+  }
 
-    .opportunity-card {
-        padding: 17px;
-    }
+  body[data-page="scholarships"] .opportunities-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
 
-    .opportunity-card-footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+  body[data-page="scholarships"] .featured-details {
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  body[data-page="scholarships"] .saved-item {
+    align-items: flex-start;
+  }
+
+  body[data-page="scholarships"] .opportunity-dialog {
+    padding: 18px;
+  }
+
+  body[data-page="scholarships"] .dialog-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="scholarships"] .opportunity-dialog .dialog-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body[data-page="scholarships"] .opportunity-dialog .dialog-actions > div {
+    display: flex;
+    width: 100%;
+  }
+
+  body[data-page="scholarships"] .opportunity-dialog .dialog-actions > div button {
+    flex: 1;
+  }
 }
+
+
