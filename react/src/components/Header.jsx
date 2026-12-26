@@ -1,14 +1,17 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <header className="site-header">
+    <header className={menuOpen ? "site-header menu-open" : "site-header"}>
       <div className="container nav-wrapper">
         <Link to="/" className="logo">
           <i className="bi bi-mortarboard-fill"></i> GradeUP
         </Link>
         <nav>
-          <ul className="nav-links">
+          <ul className="nav-links" onClick={() => setMenuOpen(false)}>
             <li>
               <NavLink to="/">Home</NavLink>
             </li>
@@ -26,6 +29,15 @@ function Header() {
         <Link to="/login" className="btn btn-primary">
           Login
         </Link>
+        <button
+          className="menu-button"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <i className="bi bi-list"></i>
+        </button>
       </div>
     </header>
   );
