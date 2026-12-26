@@ -153,6 +153,7 @@ body[data-page="scholarships"] .scholarship-metric > strong {
 
 body[data-page="scholarships"] .scholarship-section {
   margin-bottom: 23px;
+  scroll-margin-top: 110px;
 }
 
 body[data-page="scholarships"] .scholarship-section > .panel-card {

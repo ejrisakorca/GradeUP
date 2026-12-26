@@ -19,6 +19,7 @@ import Calendar from "./pages/Calendar.jsx";
 import Settings from "./pages/Settings.jsx";
 import Timer from "./pages/Timer.jsx";
 import StudyMaterials from "./pages/StudyMaterials.jsx";
+import Scholarships from "./pages/Scholarships.jsx";
 import ProfessorDashboard from "./pages/ProfessorDashboard.jsx";
 import ProfessorClasses from "./pages/ProfessorClasses.jsx";
 import ProfessorStudents from "./pages/ProfessorStudents.jsx";
@@ -60,6 +61,7 @@ function App() {
       <Route path="/settings" element={<Settings />} />
       <Route path="/timer" element={<Timer />} />
       <Route path="/study-materials" element={<StudyMaterials />} />
+      <Route path="/scholarships" element={<Scholarships />} />
 
       <Route path="/professor/dashboard" element={<ProfessorDashboard />} />
       <Route path="/professor/classes" element={<ProfessorClasses />} />

@@ -15,7 +15,8 @@ export const studentPortal = {
     { to: "/grades", label: "Grades", icon: "bi bi-bar-chart-line" },
     { to: "/attendance", label: "Attendance", icon: "bi bi-check2-circle" },
     { to: "/timer", label: "Study Timer", icon: "bi bi-stopwatch" },
-    { to: "/study-materials", label: "Study Materials", icon: "bi bi-book-half" }
+    { to: "/study-materials", label: "Study Materials", icon: "bi bi-book-half" },
+    { to: "/scholarships", label: "Scholarships", icon: "bi bi-mortarboard" }
   ]
 };
 
