@@ -1,13 +1,118 @@
-
-/* =========================================
-   GRADEUP - SCHOLARSHIPS & OPPORTUNITIES
-========================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
+    // ==========================================
+    // GRADEUP - SCHOLARSHIPS & OPPORTUNITIES
+    // ==========================================
 
-    // =====================================
+    const opportunities = [
+        {
+            id: 1,
+            title: "Academic Excellence Scholarship",
+            organization: "University of Prishtina",
+            category: "scholarship",
+            location: "Kosovo",
+            type: "Merit-based",
+            deadline: "2027-02-15",
+            description: "A scholarship opportunity for students who demonstrate strong academic performance and dedication to their studies.",
+            eligibility: "Undergraduate students with strong academic results.",
+            link: "https://uni-pr.edu/",
+            featured: true
+        },
+        {
+            id: 2,
+            title: "Erasmus+ Student Exchange",
+            organization: "Erasmus+",
+            category: "exchange",
+            location: "Europe",
+            type: "International",
+            deadline: "2027-03-10",
+            description: "An opportunity to study abroad, experience a new culture and develop academic and personal skills.",
+            eligibility: "University students who meet their institution's exchange requirements.",
+            link: "https://erasmus-plus.ec.europa.eu/",
+            featured: false
+        },
+        {
+            id: 3,
+            title: "Web Development Internship",
+            organization: "Innovation Center Kosovo",
+            category: "internship",
+            location: "Kosovo",
+            type: "Internship",
+            deadline: "2027-01-30",
+            description: "Gain practical experience in web development and work on real-world technology projects.",
+            eligibility: "Students interested in HTML, CSS, JavaScript and web development.",
+            link: "https://ickosovo.com/",
+            featured: false
+        },
+        {
+            id: 4,
+            title: "Student Innovation Challenge",
+            organization: "Innovation Community",
+            category: "competition",
+            location: "International",
+            type: "Competition",
+            deadline: "2027-04-05",
+            description: "Present your creative ideas and collaborate with other students to develop innovative solutions.",
+            eligibility: "University students interested in innovation and technology.",
+            link: "https://www.un.org/",
+            featured: false
+        },
+        {
+            id: 5,
+            title: "Digital Skills Workshop",
+            organization: "Technology Hub",
+            category: "workshop",
+            location: "Kosovo",
+            type: "Workshop",
+            deadline: "2027-02-20",
+            description: "Improve your digital skills through practical sessions and interactive learning.",
+            eligibility: "Students interested in developing their digital skills.",
+            link: "https://www.google.com/",
+            featured: false
+        },
+        {
+            id: 6,
+            title: "International Student Scholarship",
+            organization: "Global Education Program",
+            category: "scholarship",
+            location: "Europe",
+            type: "Merit-based",
+            deadline: "2027-05-15",
+            description: "Explore an international scholarship opportunity designed to support students in higher education.",
+            eligibility: "Students who meet the program's academic and application requirements.",
+            link: "https://education.ec.europa.eu/",
+            featured: false
+        },
+        {
+            id: 7,
+            title: "Remote UI/UX Internship",
+            organization: "Creative Digital Studio",
+            category: "internship",
+            location: "Remote",
+            type: "Remote internship",
+            deadline: "2027-03-25",
+            description: "Learn about user experience, interface design and digital product development.",
+            eligibility: "Students interested in design and digital products.",
+            link: "https://www.behance.net/",
+            featured: false
+        },
+        {
+            id: 8,
+            title: "Community Volunteering Program",
+            organization: "Youth Initiative",
+            category: "volunteering",
+            location: "Kosovo",
+            type: "Volunteering",
+            deadline: "2027-06-01",
+            description: "Take part in community activities, meet new people and develop teamwork skills.",
+            eligibility: "Students interested in community engagement.",
+            link: "https://www.unv.org/",
+            featured: false
+        }
+    ];
+
+    // ==========================================
     // ELEMENTS
-    // =====================================
+    // ==========================================
 
     const opportunitiesGrid = document.getElementById("opportunitiesGrid");
     const featuredOpportunity = document.getElementById("featuredOpportunity");
@@ -16,163 +121,43 @@ document.addEventListener("DOMContentLoaded", () => {
     const sortFilter = document.getElementById("sortFilter");
     const categoryButtons = document.querySelectorAll("[data-category]");
 
-    const savedOpportunities = document.getElementById("savedOpportunities");
-    const applicationTableBody = document.getElementById("applicationTableBody");
-
-    const totalOpportunities = document.getElementById("totalOpportunities");
-    const savedCount = document.getElementById("savedCount");
-    const applicationCount = document.getElementById("applicationCount");
-
     const emptyState = document.getElementById("emptyState");
+    const clearFilters = document.getElementById("clearFilters");
 
-    const opportunityDialog = document.getElementById("opportunityDialog");
+    const savedOpportunities = document.getElementById("savedOpportunities");
+    const savedSectionCount = document.getElementById("savedSectionCount");
+
+    const applicationTableBody = document.getElementById("applicationTableBody");
+    const applicationSectionCount = document.getElementById("applicationSectionCount");
+
+    const dialog = document.getElementById("opportunityDialog");
     const dialogTitle = document.getElementById("dialogTitle");
     const dialogContent = document.getElementById("dialogContent");
     const closeDialog = document.getElementById("closeDialog");
     const dialogSave = document.getElementById("dialogSave");
     const dialogApply = document.getElementById("dialogApply");
 
-    const scholarshipToast = document.getElementById("scholarshipToast");
+    const toast = document.getElementById("scholarshipToast");
     const toastMessage = document.getElementById("toastMessage");
 
+    // ==========================================
+    // STORAGE
+    // ==========================================
 
-    // =====================================
-    // SAMPLE OPPORTUNITIES
-    // Demo data - replace with real listings
-    // =====================================
-
-    const opportunities = [
-
-        {
-            id: 1,
-            title: "Merit-Based Student Scholarship",
-            category: "scholarship",
-            organization: "GradeUP Demo University",
-            location: "Kosovo",
-            type: "Scholarship",
-            deadline: "2027-03-15",
-            description: "A sample scholarship opportunity for students who demonstrate academic dedication and interest in personal development.",
-            eligibility: "University students with good academic standing.",
-            benefits: "Example tuition support and academic mentoring.",
-            featured: true
-        },
-
-        {
-            id: 2,
-            title: "Frontend Web Development Intern",
-            category: "internship",
-            organization: "Digital Future Academy",
-            location: "Remote",
-            type: "Internship",
-            deadline: "2027-02-20",
-            description: "A sample internship where students can develop their frontend development knowledge through practical projects.",
-            eligibility: "Students interested in HTML, CSS and JavaScript.",
-            benefits: "Practical experience and mentorship.",
-            featured: false
-        },
-
-        {
-            id: 3,
-            title: "Erasmus+ Student Exchange",
-            category: "exchange",
-            organization: "International Student Program",
-            location: "Europe",
-            type: "Exchange",
-            deadline: "2027-04-10",
-            description: "A sample international exchange opportunity that introduces students to studying in a different academic environment.",
-            eligibility: "University students who meet the host institution's requirements.",
-            benefits: "International academic experience and cultural exchange.",
-            featured: false
-        },
-
-        {
-            id: 4,
-            title: "Student Innovation Challenge",
-            category: "competition",
-            organization: "Future Innovators",
-            location: "Kosovo",
-            type: "Competition",
-            deadline: "2027-03-05",
-            description: "A sample competition inviting students to present creative ideas and innovative technology solutions.",
-            eligibility: "University students working individually or in teams.",
-            benefits: "Recognition, feedback and networking.",
-            featured: false
-        },
-
-        {
-            id: 5,
-            title: "Community Volunteering Program",
-            category: "volunteering",
-            organization: "Youth Community Network",
-            location: "Kosovo",
-            type: "Volunteering",
-            deadline: "2027-05-01",
-            description: "A sample volunteering opportunity for students who want to participate in community projects.",
-            eligibility: "Students interested in community engagement.",
-            benefits: "Volunteer experience and teamwork skills.",
-            featured: false
-        },
-
-        {
-            id: 6,
-            title: "UI/UX Design Workshop",
-            category: "workshop",
-            organization: "Creative Digital Lab",
-            location: "Remote",
-            type: "Workshop",
-            deadline: "2027-02-28",
-            description: "A sample workshop introducing students to user interface and user experience design.",
-            eligibility: "Students interested in digital design.",
-            benefits: "Learning materials and a sample completion certificate.",
-            featured: false
-        },
-
-        {
-            id: 7,
-            title: "Women in Technology Scholarship",
-            category: "scholarship",
-            organization: "Technology Education Foundation",
-            location: "Europe",
-            type: "Scholarship",
-            deadline: "2027-04-20",
-            description: "A sample educational support opportunity encouraging participation in technology and computer science.",
-            eligibility: "Applicants must meet the program's published criteria.",
-            benefits: "Example educational funding and mentorship.",
-            featured: false
-        },
-
-        {
-            id: 8,
-            title: "Junior Software Developer Internship",
-            category: "internship",
-            organization: "CodeLab Academy",
-            location: "Remote",
-            type: "Internship",
-            deadline: "2027-03-25",
-            description: "A sample internship focused on programming fundamentals, teamwork and software development.",
-            eligibility: "Students with basic programming knowledge.",
-            benefits: "Practical coding experience and feedback.",
-            featured: false
+    function getStorage(key, fallback = []) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(data) ? data : fallback;
+        } catch {
+            return fallback;
         }
+    }
 
-    ];
-
-
-    // =====================================
-    // LOCAL STORAGE
-    // =====================================
-
-    let savedIds = JSON.parse(localStorage.getItem("gradeupSavedOpportunities")) || [];
-
-    let applications = JSON.parse(localStorage.getItem("gradeupApplications")) || [];
+    let savedIds = getStorage("gradeupSavedOpportunities");
+    let applications = getStorage("gradeupApplications");
 
     let activeCategory = "all";
-    let currentOpportunity = null;
-
-
-    // =====================================
-    // HELPER FUNCTIONS
-    // =====================================
+    let selectedOpportunity = null;
 
     function saveData() {
         localStorage.setItem(
@@ -186,20 +171,9 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-
-    function showToast(message) {
-        if (!scholarshipToast || !toastMessage) return;
-
-        toastMessage.textContent = message;
-        scholarshipToast.classList.add("show");
-
-        clearTimeout(showToast.timer);
-
-        showToast.timer = setTimeout(() => {
-            scholarshipToast.classList.remove("show");
-        }, 2800);
-    }
-
+    // ==========================================
+    // HELPERS
+    // ==========================================
 
     function formatDate(date) {
         return new Date(date + "T00:00:00").toLocaleDateString("en-GB", {
@@ -209,133 +183,70 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    function getDaysLeft(deadline) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
 
-    function getCategoryIcon(category) {
-        const icons = {
-            scholarship: "bi-mortarboard-fill",
-            internship: "bi-briefcase-fill",
-            exchange: "bi-globe",
-            competition: "bi-trophy-fill",
-            volunteering: "bi-heart-fill",
-            workshop: "bi-lightbulb-fill"
-        };
+        const target = new Date(deadline + "T00:00:00");
 
-        return icons[category] || "bi-stars";
+        return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
     }
 
+    function showToast(message) {
+        if (!toast || !toastMessage) return;
+
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(showToast.timeout);
+
+        showToast.timeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2800);
+    }
+
+    function getOpportunity(id) {
+        return opportunities.find(item => item.id === Number(id));
+    }
 
     function isSaved(id) {
-        return savedIds.includes(id);
+        return savedIds.includes(Number(id));
     }
 
-
-    // =====================================
-    // FILTER OPPORTUNITIES
-    // =====================================
-
-    function getFilteredOpportunities() {
-
-        let filtered = [...opportunities];
-
-        // Category filter
-        if (activeCategory !== "all") {
-            filtered = filtered.filter(item =>
-                item.category === activeCategory
-            );
-        }
-
-        // Search filter
-        const searchText = opportunitySearch
-            ? opportunitySearch.value.toLowerCase().trim()
-            : "";
-
-        if (searchText) {
-            filtered = filtered.filter(item =>
-                item.title.toLowerCase().includes(searchText) ||
-                item.organization.toLowerCase().includes(searchText) ||
-                item.description.toLowerCase().includes(searchText)
-            );
-        }
-
-        // Location filter
-        const selectedLocation = locationFilter
-            ? locationFilter.value
-            : "all";
-
-        if (selectedLocation && selectedLocation !== "all") {
-            filtered = filtered.filter(item =>
-                item.location.toLowerCase() === selectedLocation.toLowerCase()
-            );
-        }
-
-        // Sorting
-        const sorting = sortFilter ? sortFilter.value : "deadline";
-
-        if (sorting === "deadline") {
-            filtered.sort((a, b) =>
-                new Date(a.deadline) - new Date(b.deadline)
-            );
-        }
-
-        if (sorting === "alphabetical") {
-            filtered.sort((a, b) =>
-                a.title.localeCompare(b.title)
-            );
-        }
-
-        if (sorting === "category") {
-            filtered.sort((a, b) =>
-                a.category.localeCompare(b.category)
-            );
-        }
-
-        return filtered;
-    }
-
-
+    // ==========================================
+    // OPPORTUNITY CARD
+    // ==========================================
 
     function createOpportunityCard(item) {
-
         const saved = isSaved(item.id);
+        const daysLeft = getDaysLeft(item.deadline);
 
         return `
             <article class="opportunity-card">
 
                 <div class="opportunity-card-top">
-
-                    <div class="opportunity-type-icon">
-                        <i class="bi ${getCategoryIcon(item.category)}"></i>
-                    </div>
-
-                    <span class="opportunity-type">
-                        ${item.type}
+                    <span class="opportunity-category ${item.category}">
+                        ${item.category}
                     </span>
 
                     <button
                         class="save-opportunity ${saved ? "saved" : ""}"
                         data-save="${item.id}"
                         aria-label="Save opportunity"
-                        aria-pressed="${saved}"
-                        title="${saved ? "Remove from saved" : "Save opportunity"}"
+                        title="${saved ? "Remove saved opportunity" : "Save opportunity"}"
                     >
                         <i class="bi ${saved ? "bi-bookmark-fill" : "bi-bookmark"}"></i>
                     </button>
-
                 </div>
 
                 <h3>${item.title}</h3>
 
-                <p class="opportunity-card-description">
-                    ${item.description}
+                <p class="opportunity-organization">
+                    <i class="bi bi-building"></i>
+                    ${item.organization}
                 </p>
 
-                <div class="opportunity-card-details">
-
-                    <span>
-                        <i class="bi bi-building"></i>
-                        ${item.organization}
-                    </span>
-
+                <div class="opportunity-details">
                     <span>
                         <i class="bi bi-geo-alt"></i>
                         ${item.location}
@@ -343,58 +254,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <span>
                         <i class="bi bi-calendar-event"></i>
-                        Deadline: ${formatDate(item.deadline)}
+                        ${formatDate(item.deadline)}
                     </span>
-
                 </div>
 
-                <div class="opportunity-card-footer">
+                <div class="opportunity-card-bottom">
+                    <span class="deadline-label ${daysLeft <= 7 ? "urgent" : ""}">
+                        ${daysLeft < 0 ? "Deadline passed" :
+                          daysLeft === 0 ? "Last day" :
+                          `${daysLeft} days left`}
+                    </span>
 
-                    <div class="deadline-label">
-                        Application deadline
-                        <strong>${formatDate(item.deadline)}</strong>
-                    </div>
-
-                    <button
-                        class="opportunity-btn"
-                        data-details="${item.id}"
-                    >
+                    <button class="view-opportunity" data-view="${item.id}">
                         View details
-                        <i class="bi bi-arrow-right"></i>
+                        <i class="bi bi-arrow-up-right"></i>
                     </button>
-
                 </div>
 
             </article>
         `;
     }
 
+    // ==========================================
+    // FEATURED OPPORTUNITY
+    // ==========================================
 
-   
-    function renderOpportunities() {
-
-        if (!opportunitiesGrid) return;
-
-        const filtered = getFilteredOpportunities();
-
-        opportunitiesGrid.innerHTML = filtered
-            .map(createOpportunityCard)
-            .join("");
-
-        if (emptyState) {
-            emptyState.style.display = filtered.length === 0
-                ? "block"
-                : "none";
-        }
-
-        renderStatistics();
-    }
-
-
-
-
-    function renderFeaturedOpportunity() {
-
+    function renderFeatured() {
         if (!featuredOpportunity) return;
 
         const featured = opportunities.find(item => item.featured);
@@ -409,8 +294,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="featured-card-content">
 
-                    <span class="featured-label">
-                        <i class="bi bi-stars"></i>
+                    <span class="featured-tag">
+                        <i class="bi bi-star-fill"></i>
                         Featured opportunity
                     </span>
 
@@ -418,121 +303,260 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <p>${featured.description}</p>
 
-                    <div class="featured-details">
-
+                    <div class="featured-meta">
                         <span>
                             <i class="bi bi-building"></i>
                             ${featured.organization}
                         </span>
 
                         <span>
-                            <i class="bi bi-geo-alt"></i>
-                            ${featured.location}
-                        </span>
-
-                        <span>
                             <i class="bi bi-calendar"></i>
-                            ${formatDate(featured.deadline)}
+                            Deadline: ${formatDate(featured.deadline)}
                         </span>
-
                     </div>
 
-                    <br>
-
-                    <button
-                        class="opportunity-btn"
-                        data-details="${featured.id}"
-                    >
+                    <button class="featured-view" data-view="${featured.id}">
                         Explore opportunity
                         <i class="bi bi-arrow-right"></i>
                     </button>
 
                 </div>
 
+                <div class="featured-card-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+
             </article>
         `;
     }
 
+    // ==========================================
+    // FILTERING
+    // ==========================================
 
+    function getFilteredOpportunities() {
+        let filtered = [...opportunities];
 
+        const searchValue = opportunitySearch
+            ? opportunitySearch.value.toLowerCase().trim()
+            : "";
+
+        const locationValue = locationFilter
+            ? locationFilter.value
+            : "all";
+
+        const sortValue = sortFilter
+            ? sortFilter.value
+            : "default";
+
+        if (activeCategory !== "all") {
+            filtered = filtered.filter(item =>
+                item.category === activeCategory
+            );
+        }
+
+        if (searchValue) {
+            filtered = filtered.filter(item =>
+                item.title.toLowerCase().includes(searchValue) ||
+                item.organization.toLowerCase().includes(searchValue) ||
+                item.description.toLowerCase().includes(searchValue)
+            );
+        }
+
+        if (locationValue !== "all") {
+            filtered = filtered.filter(item => {
+                if (locationValue === "local") {
+                    return item.location === "Kosovo";
+                }
+
+                if (locationValue === "international") {
+                    return item.location === "Europe" ||
+                           item.location === "International";
+                }
+
+                if (locationValue === "remote") {
+                    return item.location === "Remote";
+                }
+
+                return true;
+            });
+        }
+
+        if (sortValue === "deadline") {
+            filtered.sort((a, b) =>
+                new Date(a.deadline) - new Date(b.deadline)
+            );
+        }
+
+        if (sortValue === "alphabetical") {
+            filtered.sort((a, b) =>
+                a.title.localeCompare(b.title)
+            );
+        }
+
+        if (sortValue === "category") {
+            filtered.sort((a, b) =>
+                a.category.localeCompare(b.category)
+            );
+        }
+
+        return filtered;
+    }
+
+    function renderOpportunities() {
+        if (!opportunitiesGrid) return;
+
+        const filtered = getFilteredOpportunities();
+
+        opportunitiesGrid.innerHTML = filtered
+            .map(createOpportunityCard)
+            .join("");
+
+        if (emptyState) {
+            emptyState.style.display = filtered.length ? "none" : "block";
+        }
+
+        const resultsCount = document.getElementById("resultsCount");
+
+        if (resultsCount) {
+            resultsCount.textContent = `${filtered.length} opportunities found`;
+        }
+    }
+
+    // ==========================================
+    // SAVED OPPORTUNITIES
+    // ==========================================
 
     function toggleSave(id) {
+        id = Number(id);
 
         if (isSaved(id)) {
             savedIds = savedIds.filter(savedId => savedId !== id);
-            showToast("Removed from saved opportunities.");
+            showToast("Opportunity removed from saved items.");
         } else {
             savedIds.push(id);
             showToast("Opportunity saved successfully!");
         }
 
         saveData();
-
         renderOpportunities();
         renderSavedOpportunities();
-
-        if (currentOpportunity && currentOpportunity.id === id) {
-            updateDialogSaveButton();
-        }
+        updateDialogSaveButton();
     }
 
-
-
-
     function renderSavedOpportunities() {
-
         if (!savedOpportunities) return;
 
         const savedItems = opportunities.filter(item =>
             isSaved(item.id)
         );
 
+        if (savedSectionCount) {
+            savedSectionCount.textContent = savedItems.length;
+        }
+
         if (savedItems.length === 0) {
             savedOpportunities.innerHTML = `
-                <div class="opportunities-empty">
+                <div class="saved-empty">
                     <i class="bi bi-bookmark"></i>
                     <h3>No saved opportunities yet</h3>
-                    <p>Save opportunities that interest you and find them here.</p>
+                    <p>Save opportunities you're interested in and find them here.</p>
                 </div>
             `;
             return;
         }
 
-        savedOpportunities.innerHTML = savedItems.map(item => `
-            <div class="saved-opportunity-item">
-
-                <div class="opportunity-type-icon">
-                    <i class="bi ${getCategoryIcon(item.category)}"></i>
-                </div>
-
-                <div style="flex: 1;">
-                    <h4>${item.title}</h4>
-                    <p>${item.organization} · ${item.type}</p>
-                </div>
-
-                <button
-                    class="save-opportunity saved"
-                    data-save="${item.id}"
-                    aria-label="Remove saved opportunity"
-                >
-                    <i class="bi bi-bookmark-fill"></i>
-                </button>
-
-            </div>
-        `).join("");
+        savedOpportunities.innerHTML = savedItems
+            .map(createOpportunityCard)
+            .join("");
     }
 
+    // ==========================================
+    // APPLICATION TRACKER
+    // ==========================================
 
+    function renderApplications() {
+        if (!applicationTableBody) return;
 
-    function openOpportunityDetails(id) {
+        if (applicationSectionCount) {
+            applicationSectionCount.textContent = applications.length;
+        }
 
-        const item = opportunities.find(opportunity =>
-            opportunity.id === id
-        );
+        if (applications.length === 0) {
+            applicationTableBody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-table">
+                        You haven't applied to any opportunities yet.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
 
-        if (!item || !opportunityDialog) return;
+        applicationTableBody.innerHTML = applications.map(app => {
+            const item = getOpportunity(app.id);
 
-        currentOpportunity = item;
+            if (!item) return "";
+
+            return `
+                <tr>
+                    <td>
+                        <strong>${item.title}</strong>
+                    </td>
+
+                    <td>${item.organization}</td>
+
+                    <td>${formatDate(app.date)}</td>
+
+                    <td>
+                        <select
+                            class="application-status-select"
+                            data-status="${item.id}"
+                        >
+                            <option value="Planning" ${app.status === "Planning" ? "selected" : ""}>Planning</option>
+                            <option value="Applied" ${app.status === "Applied" ? "selected" : ""}>Applied</option>
+                            <option value="Under Review" ${app.status === "Under Review" ? "selected" : ""}>Under Review</option>
+                            <option value="Accepted" ${app.status === "Accepted" ? "selected" : ""}>Accepted</option>
+                            <option value="Rejected" ${app.status === "Rejected" ? "selected" : ""}>Rejected</option>
+                        </select>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function addApplication(id) {
+        id = Number(id);
+
+        const existing = applications.find(app => app.id === id);
+
+        if (existing) {
+            showToast("This opportunity is already in your tracker.");
+            return;
+        }
+
+        applications.push({
+            id: id,
+            date: new Date().toISOString().split("T")[0],
+            status: "Planning"
+        });
+
+        saveData();
+        renderApplications();
+
+        showToast("Added to your application tracker!");
+    }
+
+    // ==========================================
+    // OPPORTUNITY MODAL
+    // ==========================================
+
+    function openDialog(id) {
+        const item = getOpportunity(id);
+
+        if (!item || !dialog) return;
+
+        selectedOpportunity = item;
 
         if (dialogTitle) {
             dialogTitle.textContent = item.title;
@@ -540,212 +564,90 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (dialogContent) {
             dialogContent.innerHTML = `
-                <div class="opportunity-type">
-                    ${item.type}
-                </div>
+                <div class="dialog-opportunity-info">
 
-                <p class="dialog-description">
-                    ${item.description}
-                </p>
+                    <span class="opportunity-category ${item.category}">
+                        ${item.category}
+                    </span>
 
-                <div class="opportunity-card-details">
-
-                    <span>
+                    <p class="dialog-organization">
                         <i class="bi bi-building"></i>
-                        Organization: ${item.organization}
-                    </span>
+                        ${item.organization}
+                    </p>
 
-                    <span>
-                        <i class="bi bi-geo-alt"></i>
-                        Location: ${item.location}
-                    </span>
+                    <div class="dialog-detail-grid">
 
-                    <span>
-                        <i class="bi bi-calendar-event"></i>
-                        Deadline: ${formatDate(item.deadline)}
-                    </span>
+                        <div>
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Location</span>
+                            <strong>${item.location}</strong>
+                        </div>
 
-                    <span>
-                        <i class="bi bi-person-check"></i>
-                        Eligibility: ${item.eligibility}
-                    </span>
+                        <div>
+                            <i class="bi bi-calendar-event"></i>
+                            <span>Deadline</span>
+                            <strong>${formatDate(item.deadline)}</strong>
+                        </div>
 
-                    <span>
-                        <i class="bi bi-gift"></i>
-                        Benefits: ${item.benefits}
-                    </span>
+                        <div>
+                            <i class="bi bi-tag"></i>
+                            <span>Type</span>
+                            <strong>${item.type}</strong>
+                        </div>
+
+                    </div>
+
+                    <h4>About this opportunity</h4>
+                    <p>${item.description}</p>
+
+                    <h4>Eligibility</h4>
+                    <p>${item.eligibility}</p>
+
+                    <div class="dialog-deadline">
+                        <i class="bi bi-clock"></i>
+                        ${getDaysLeft(item.deadline) < 0
+                            ? "The listed deadline has passed."
+                            : `${getDaysLeft(item.deadline)} days remaining`}
+                    </div>
 
                 </div>
-
-                <p class="demo-label" style="margin-top: 18px;">
-                    <i class="bi bi-info-circle"></i>
-                    Sample demonstration listing
-                </p>
             `;
         }
 
         updateDialogSaveButton();
 
-        if (typeof opportunityDialog.showModal === "function") {
-            opportunityDialog.showModal();
-        }
+        dialog.classList.add("active");
+        dialog.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
     }
 
+    function closeOpportunityDialog() {
+        if (!dialog) return;
 
-
-
+        dialog.classList.remove("active");
+        dialog.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        selectedOpportunity = null;
+    }
 
     function updateDialogSaveButton() {
+        if (!dialogSave || !selectedOpportunity) return;
 
-        if (!dialogSave || !currentOpportunity) return;
-
-        const saved = isSaved(currentOpportunity.id);
+        const saved = isSaved(selectedOpportunity.id);
 
         dialogSave.innerHTML = saved
             ? '<i class="bi bi-bookmark-fill"></i> Saved'
             : '<i class="bi bi-bookmark"></i> Save';
 
-        dialogSave.dataset.saved = saved;
+        dialogSave.classList.toggle("saved", saved);
     }
 
+    // ==========================================
+    // CATEGORY BUTTONS
+    // ==========================================
 
-
-    function applyToOpportunity() {
-
-        if (!currentOpportunity) return;
-
-        const alreadyApplied = applications.some(application =>
-            application.id === currentOpportunity.id
-        );
-
-        if (alreadyApplied) {
-            showToast("This opportunity is already in your tracker.");
-            return;
-        }
-
-        applications.push({
-            id: currentOpportunity.id,
-            title: currentOpportunity.title,
-            organization: currentOpportunity.organization,
-            date: new Date().toISOString().split("T")[0],
-            status: "Planning"
-        });
-
-        saveData();
-
-        renderApplications();
-        renderStatistics();
-
-        if (opportunityDialog && opportunityDialog.open) {
-            opportunityDialog.close();
-        }
-
-        showToast("Added to your application tracker!");
-    }
-
-
-
-
-    function renderApplications() {
-
-        if (!applicationTableBody) return;
-
-        if (applications.length === 0) {
-            applicationTableBody.innerHTML = `
-                <tr>
-                    <td colspan="4" style="text-align:center; padding:25px;">
-                        No applications tracked yet.
-                    </td>
-                </tr>
-            `;
-            return;
-        }
-
-        applicationTableBody.innerHTML = applications.map(application => `
-            <tr>
-
-                <td>
-                    <strong>${application.title}</strong>
-                </td>
-
-                <td>${application.organization}</td>
-
-                <td>${formatDate(application.date)}</td>
-
-                <td>
-                    <select
-                        class="application-status-select"
-                        data-application-status="${application.id}"
-                        aria-label="Update application status"
-                    >
-                        <option value="Planning" ${application.status === "Planning" ? "selected" : ""}>
-                            Planning
-                        </option>
-
-                        <option value="Submitted" ${application.status === "Submitted" ? "selected" : ""}>
-                            Submitted
-                        </option>
-
-                        <option value="Under Review" ${application.status === "Under Review" ? "selected" : ""}>
-                            Under Review
-                        </option>
-
-                        <option value="Accepted" ${application.status === "Accepted" ? "selected" : ""}>
-                            Accepted
-                        </option>
-
-                        <option value="Not Selected" ${application.status === "Not Selected" ? "selected" : ""}>
-                            Not Selected
-                        </option>
-                    </select>
-                </td>
-
-            </tr>
-        `).join("");
-    }
-
-
-
-    function renderStatistics() {
-
-        if (totalOpportunities) {
-            totalOpportunities.textContent = opportunities.length;
-        }
-
-        if (savedCount) {
-            savedCount.textContent = savedIds.length;
-        }
-
-        if (applicationCount) {
-            applicationCount.textContent = applications.length;
-        }
-    }
-
-
-    // =====================================
-    // EVENT LISTENERS
-    // =====================================
-
-    // Search
-    if (opportunitySearch) {
-        opportunitySearch.addEventListener("input", renderOpportunities);
-    }
-
-    // Location
-    if (locationFilter) {
-        locationFilter.addEventListener("change", renderOpportunities);
-    }
-
-    // Sorting
-    if (sortFilter) {
-        sortFilter.addEventListener("change", renderOpportunities);
-    }
-
-    // Categories
     categoryButtons.forEach(button => {
-
         button.addEventListener("click", () => {
-
             categoryButtons.forEach(btn =>
                 btn.classList.remove("active")
             );
@@ -756,103 +658,137 @@ document.addEventListener("DOMContentLoaded", () => {
 
             renderOpportunities();
         });
-
     });
 
+    // ==========================================
+    // SEARCH AND FILTER EVENTS
+    // ==========================================
 
-    // Save and details buttons
+    if (opportunitySearch) {
+        opportunitySearch.addEventListener("input", renderOpportunities);
+    }
+
+    if (locationFilter) {
+        locationFilter.addEventListener("change", renderOpportunities);
+    }
+
+    if (sortFilter) {
+        sortFilter.addEventListener("change", renderOpportunities);
+    }
+
+    if (clearFilters) {
+        clearFilters.addEventListener("click", () => {
+            if (opportunitySearch) opportunitySearch.value = "";
+            if (locationFilter) locationFilter.value = "all";
+            if (sortFilter) sortFilter.value = "default";
+
+            activeCategory = "all";
+
+            categoryButtons.forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.category === "all"
+                );
+            });
+
+            renderOpportunities();
+        });
+    }
+
+    // ==========================================
+    // EVENT DELEGATION
+    // ==========================================
+
     document.addEventListener("click", event => {
-
         const saveButton = event.target.closest("[data-save]");
+        const viewButton = event.target.closest("[data-view]");
 
         if (saveButton) {
-            const id = Number(saveButton.dataset.save);
-            toggleSave(id);
-            return;
+            toggleSave(saveButton.dataset.save);
         }
 
-        const detailsButton = event.target.closest("[data-details]");
-
-        if (detailsButton) {
-            const id = Number(detailsButton.dataset.details);
-            openOpportunityDetails(id);
+        if (viewButton) {
+            openDialog(viewButton.dataset.view);
         }
-
     });
 
+    // ==========================================
+    // MODAL BUTTONS
+    // ==========================================
 
-    // Modal close
-    if (closeDialog && opportunityDialog) {
-        closeDialog.addEventListener("click", () => {
-            opportunityDialog.close();
-        });
+    if (closeDialog) {
+        closeDialog.addEventListener("click", closeOpportunityDialog);
     }
 
-
-    // Close modal when clicking outside
-    if (opportunityDialog) {
-        opportunityDialog.addEventListener("click", event => {
-
-            if (event.target === opportunityDialog) {
-                opportunityDialog.close();
+    if (dialog) {
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) {
+                closeOpportunityDialog();
             }
-
         });
     }
 
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeOpportunityDialog();
+        }
+    });
 
-    // Modal save
     if (dialogSave) {
         dialogSave.addEventListener("click", () => {
-
-            if (!currentOpportunity) return;
-
-            toggleSave(currentOpportunity.id);
-
+            if (selectedOpportunity) {
+                toggleSave(selectedOpportunity.id);
+            }
         });
     }
 
-
-    // Modal apply
     if (dialogApply) {
-        dialogApply.addEventListener("click", applyToOpportunity);
+        dialogApply.addEventListener("click", () => {
+            if (!selectedOpportunity) return;
+
+            const item = selectedOpportunity;
+
+            addApplication(item.id);
+            closeOpportunityDialog();
+
+            // Hap faqen e aplikimit në tab të ri.
+            if (item.link) {
+                window.open(item.link, "_blank", "noopener,noreferrer");
+            }
+        });
     }
 
+    // ==========================================
+    // APPLICATION STATUS CHANGE
+    // ==========================================
 
-    // Update application status
     if (applicationTableBody) {
-
         applicationTableBody.addEventListener("change", event => {
-
-            const select = event.target.closest("[data-application-status]");
+            const select = event.target.closest("[data-status]");
 
             if (!select) return;
 
-            const id = Number(select.dataset.applicationStatus);
+            const id = Number(select.dataset.status);
 
-            const application = applications.find(item =>
-                item.id === id
+            const application = applications.find(app =>
+                app.id === id
             );
 
             if (application) {
                 application.status = select.value;
-
                 saveData();
-
-                showToast("Application status updated.");
+                showToast("Application status updated!");
             }
-
         });
-
     }
 
+    // ==========================================
+    // INITIAL RENDER
+    // ==========================================
 
-
-
-    renderFeaturedOpportunity();
+    renderFeatured();
     renderOpportunities();
     renderSavedOpportunities();
     renderApplications();
-    renderStatistics();
 
 });

@@ -16,12 +16,12 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Shared GradeUP styles -->
+    <!-- Shared GradeUP CSS -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/dashboard.css">
 
-    <!-- Page styles -->
+    <!-- Scholarships CSS -->
     <link rel="stylesheet" href="css/scholarships.css">
 </head>
 
@@ -133,6 +133,7 @@
         <header class="topbar">
 
             <div class="topbar-left">
+
                 <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
                     <i class="bi bi-list"></i>
                 </button>
@@ -142,6 +143,7 @@
                     <i class="bi bi-chevron-right"></i>
                     <strong>Scholarships & Opportunities</strong>
                 </div>
+
             </div>
 
             <div class="topbar-right">
@@ -171,11 +173,11 @@
             <section class="scholarships-heading">
 
                 <div>
-                    <span class="eyebrow">GROW BEYOND THE CLASSROOM</span>
+                    <span class="scholarships-eyebrow">
+                        GROW BEYOND THE CLASSROOM
+                    </span>
 
-                    <h1>
-                        Scholarships & <span>Opportunities</span>
-                    </h1>
+                    <h1>Scholarships & Opportunities</h1>
 
                     <p>
                         Discover opportunities that help you learn, grow
@@ -183,17 +185,17 @@
                     </p>
                 </div>
 
-                <div class="heading-decoration">
+                <div class="opportunity-heading-icon">
                     <i class="bi bi-mortarboard-fill"></i>
                 </div>
 
             </section>
 
 
-            <!-- HERO BANNER -->
-            <section class="opportunity-hero">
+            <!-- HERO -->
+            <section class="opportunities-hero">
 
-                <div class="hero-content">
+                <div class="opportunities-hero-content">
 
                     <span class="hero-label">
                         <i class="bi bi-stars"></i>
@@ -211,17 +213,15 @@
                         programs designed to help you achieve more.
                     </p>
 
-                    <a href="#opportunities" class="hero-button">
+                    <a href="#opportunities" class="opportunity-btn">
                         Explore Opportunities
                         <i class="bi bi-arrow-right"></i>
                     </a>
 
                 </div>
 
-                <div class="hero-decoration">
+                <div class="opportunities-hero-icon">
                     <i class="bi bi-globe2"></i>
-                    <i class="bi bi-mortarboard"></i>
-                    <i class="bi bi-stars"></i>
                 </div>
 
             </section>
@@ -230,81 +230,85 @@
             <!-- STATISTICS -->
             <section class="opportunity-stats">
 
-                <div class="stat-card">
-                    <div class="stat-icon green">
+                <div class="opportunity-stat">
+
+                    <div class="opportunity-stat-icon">
                         <i class="bi bi-search"></i>
                     </div>
 
                     <div>
-                        <strong id="totalOpportunities">12</strong>
-                        <span>Available Opportunities</span>
+                        <h3 id="totalOpportunities">8</h3>
+                        <p>Available Opportunities</p>
                     </div>
+
                 </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon purple">
+                <div class="opportunity-stat">
+
+                    <div class="opportunity-stat-icon">
                         <i class="bi bi-bookmark-heart"></i>
                     </div>
 
                     <div>
-                        <strong id="savedCount">0</strong>
-                        <span>Saved Opportunities</span>
+                        <h3 id="savedCount">0</h3>
+                        <p>Saved Opportunities</p>
                     </div>
+
                 </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon orange">
+                <div class="opportunity-stat">
+
+                    <div class="opportunity-stat-icon">
                         <i class="bi bi-send-check"></i>
                     </div>
 
                     <div>
-                        <strong id="applicationCount">0</strong>
-                        <span>My Applications</span>
+                        <h3 id="applicationCount">0</h3>
+                        <p>My Applications</p>
                     </div>
+
                 </div>
 
             </section>
 
 
-            <!-- CATEGORY FILTERS -->
-            <section class="category-section">
+            <!-- CATEGORY SECTION -->
+            <section class="opportunities-section">
 
-                <div class="section-heading">
+                <div class="opportunities-section-header">
                     <div>
-                        <span class="eyebrow">FIND YOUR PATH</span>
                         <h2>Explore by Category</h2>
+                        <p>Find the opportunity that matches your goals.</p>
                     </div>
                 </div>
 
-                <div class="category-list">
+                <div class="opportunity-categories">
 
-                    <button class="category-button active" data-category="all">
-                        <i class="bi bi-grid"></i>
+                    <button class="category-btn active" data-category="all">
                         All Opportunities
                     </button>
 
-                    <button class="category-button" data-category="scholarship">
-                        <i class="bi bi-mortarboard"></i>
+                    <button class="category-btn" data-category="scholarship">
                         Scholarships
                     </button>
 
-                    <button class="category-button" data-category="internship">
-                        <i class="bi bi-briefcase"></i>
+                    <button class="category-btn" data-category="internship">
                         Internships
                     </button>
 
-                    <button class="category-button" data-category="exchange">
-                        <i class="bi bi-globe"></i>
+                    <button class="category-btn" data-category="exchange">
                         Exchange Programs
                     </button>
 
-                    <button class="category-button" data-category="competition">
-                        <i class="bi bi-trophy"></i>
+                    <button class="category-btn" data-category="competition">
                         Competitions
                     </button>
 
-                    <button class="category-button" data-category="workshop">
-                        <i class="bi bi-lightbulb"></i>
+                    <button class="category-btn" data-category="volunteering">
+                        Volunteering
+                    </button>
+
+                    <button class="category-btn" data-category="workshop">
                         Workshops & Events
                     </button>
 
@@ -314,18 +318,18 @@
 
 
             <!-- SEARCH AND FILTER -->
-            <section class="opportunities-toolbar" id="opportunities">
+            <section class="opportunities-section" id="opportunities">
 
-                <div class="toolbar-heading">
+                <div class="opportunities-section-header">
+
                     <div>
-                        <span class="eyebrow">DISCOVER WHAT'S POSSIBLE</span>
                         <h2>Available Opportunities</h2>
+                        <p id="resultsCount">8 opportunities available</p>
                     </div>
 
-                    <span id="resultsCount">12 opportunities</span>
                 </div>
 
-                <div class="toolbar-controls">
+                <div class="opportunities-toolbar">
 
                     <div class="opportunity-search">
                         <i class="bi bi-search"></i>
@@ -337,69 +341,46 @@
                         >
                     </div>
 
-                    <select id="locationFilter" class="opportunity-select">
-                        <option value="all">All Locations</option>
-                        <option value="local">Local</option>
-                        <option value="international">International</option>
-                        <option value="remote">Remote</option>
-                    </select>
+                    <div class="opportunity-filter">
 
-                    <select id="sortFilter" class="opportunity-select">
-                        <option value="default">Sort By: Recommended</option>
-                        <option value="deadline">Nearest Deadline</option>
-                        <option value="alphabetical">Alphabetical</option>
-                    </select>
+                        <select id="locationFilter">
+                            <option value="all">All Locations</option>
+                            <option value="Kosovo">Kosovo</option>
+                            <option value="Europe">Europe</option>
+                            <option value="Remote">Remote</option>
+                        </select>
 
-                </div>
-
-            </section>
-
-
-            <!-- FEATURED OPPORTUNITY -->
-            <section class="featured-section">
-
-                <div class="section-heading">
-                    <div>
-                        <span class="eyebrow">HANDPICKED FOR STUDENTS</span>
-                        <h2>Featured Opportunity</h2>
                     </div>
 
-                    <span class="featured-label">
-                        <i class="bi bi-stars"></i>
-                        Featured
-                    </span>
-                </div>
+                    <div class="opportunity-filter">
 
-                <div id="featuredOpportunity">
+                        <select id="sortFilter">
+                            <option value="deadline">Nearest Deadline</option>
+                            <option value="alphabetical">Alphabetical</option>
+                            <option value="category">Category</option>
+                        </select>
 
-                    <!-- Featured opportunity rendered by JavaScript -->
-
-                </div>
-
-            </section>
-
-
-            <!-- OPPORTUNITY GRID -->
-            <section class="opportunity-list-section">
-
-                <div class="section-heading">
-                    <div>
-                        <span class="eyebrow">YOUR FUTURE AWAITS</span>
-                        <h2>Explore Opportunities</h2>
                     </div>
+
                 </div>
 
+
+                <!-- FEATURED -->
+                <div class="featured-opportunity" id="featuredOpportunity">
+                    <!-- JavaScript renders featured opportunity -->
+                </div>
+
+
+                <!-- OPPORTUNITY GRID -->
                 <div class="opportunities-grid" id="opportunitiesGrid">
-
-                    <!-- Opportunity cards rendered by JavaScript -->
-
+                    <!-- JavaScript renders opportunity cards -->
                 </div>
 
+
+                <!-- EMPTY STATE -->
                 <div class="opportunities-empty" id="emptyState">
 
-                    <div class="empty-icon">
-                        <i class="bi bi-search"></i>
-                    </div>
+                    <i class="bi bi-search"></i>
 
                     <h3>No opportunities found</h3>
 
@@ -407,25 +388,19 @@
                         Try changing your search or selecting another category.
                     </p>
 
-                    <button id="clearFilters" class="clear-filters-button">
-                        Clear Filters
-                    </button>
-
                 </div>
 
             </section>
 
 
             <!-- SAVED OPPORTUNITIES -->
-            <section class="saved-section">
+            <section class="opportunities-section">
 
-                <div class="section-heading">
+                <div class="opportunities-section-header">
                     <div>
-                        <span class="eyebrow">KEEP YOUR FAVOURITES CLOSE</span>
                         <h2>Saved Opportunities</h2>
+                        <p>Your bookmarked opportunities in one place.</p>
                     </div>
-
-                    <span id="savedSectionCount">0 saved</span>
                 </div>
 
                 <div class="saved-opportunities" id="savedOpportunities">
@@ -441,17 +416,13 @@
 
 
             <!-- APPLICATION TRACKER -->
-            <section class="application-section">
+            <section class="opportunities-section">
 
-                <div class="section-heading">
+                <div class="opportunities-section-header">
                     <div>
-                        <span class="eyebrow">STAY ORGANIZED</span>
                         <h2>My Applications</h2>
+                        <p>Keep track of your application progress.</p>
                     </div>
-
-                    <span class="application-section-count" id="applicationSectionCount">
-                        0 applications
-                    </span>
                 </div>
 
                 <div class="application-table-wrapper">
@@ -461,19 +432,17 @@
                         <thead>
                             <tr>
                                 <th>Opportunity</th>
-                                <th>Category</th>
-                                <th>Deadline</th>
+                                <th>Organization</th>
+                                <th>Date Added</th>
                                 <th>Status</th>
-                                <th>Action</th>
                             </tr>
                         </thead>
 
                         <tbody id="applicationTableBody">
 
-                            <tr class="application-empty-row">
-                                <td colspan="5">
-                                    <i class="bi bi-inbox"></i>
-                                    <p>You haven't added any applications yet.</p>
+                            <tr>
+                                <td colspan="4" style="text-align:center;">
+                                    No applications tracked yet.
                                 </td>
                             </tr>
 
@@ -487,19 +456,21 @@
 
 
             <!-- MOTIVATIONAL BANNER -->
-            <section class="motivation-banner">
+            <section class="opportunities-hero motivation-banner">
 
-                <div class="motivation-icon">
-                    <i class="bi bi-lightbulb-fill"></i>
-                </div>
+                <div class="opportunities-hero-content">
 
-                <div>
-                    <h3>Don't wait for opportunities. Discover them.</h3>
+                    <h2>Don't wait for opportunities.</h2>
 
                     <p>
                         Every application is a step closer to your future.
                         Keep exploring and believe in your potential.
                     </p>
+
+                </div>
+
+                <div class="opportunities-hero-icon">
+                    <i class="bi bi-lightbulb"></i>
                 </div>
 
             </section>
@@ -517,57 +488,53 @@
 </div>
 
 
-<!-- OPPORTUNITY DETAILS MODAL -->
+<!-- OPPORTUNITY MODAL -->
 <dialog class="opportunity-dialog" id="opportunityDialog">
 
-    <div class="dialog-heading">
+    <div class="opportunity-dialog-content">
 
-        <div>
-            <span class="eyebrow">OPPORTUNITY DETAILS</span>
-            <h2 id="dialogTitle">Opportunity Name</h2>
+        <div class="dialog-header">
+
+            <h2 id="dialogTitle">Opportunity Details</h2>
+
+            <button class="close-dialog" id="closeDialog" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
         </div>
 
-        <button class="dialog-close" id="closeDialog" aria-label="Close">
-            <i class="bi bi-x-lg"></i>
-        </button>
+        <div id="dialogContent"></div>
 
-    </div>
+        <div class="dialog-actions">
 
-    <div id="dialogContent">
+            <button class="opportunity-btn opportunity-btn-outline" id="dialogSave">
+                <i class="bi bi-bookmark"></i>
+                Save
+            </button>
 
-        <!-- Details rendered by JavaScript -->
+            <button class="opportunity-btn" id="dialogApply">
+                Add to My Applications
+                <i class="bi bi-arrow-right"></i>
+            </button>
 
-    </div>
-
-    <div class="dialog-actions">
-
-        <button class="dialog-save" id="dialogSave">
-            <i class="bi bi-bookmark"></i>
-            Save
-        </button>
-
-        <button class="dialog-apply" id="dialogApply">
-            Add to My Applications
-            <i class="bi bi-arrow-right"></i>
-        </button>
+        </div>
 
     </div>
 
 </dialog>
 
 
-<!-- TOAST NOTIFICATIONS -->
-<div class="scholarship-toast" id="scholarshipToast" role="status" aria-live="polite">
+<!-- TOAST -->
+<div class="scholarship-toast" id="scholarshipToast">
     <i class="bi bi-check-circle-fill"></i>
     <span id="toastMessage">Successfully updated!</span>
 </div>
 
 
-<!-- SHARED DASHBOARD SCRIPT -->
+<!-- SCRIPTS -->
 <script src="js/dashboard.js"></script>
-
-<!-- PAGE SCRIPT -->
 <script src="js/scholarships.js"></script>
 
 </body>
 </html>
+
