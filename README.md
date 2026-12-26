@@ -31,6 +31,7 @@ grades.html - Notat
 attendance.html - Vijueshmëria
 timer.html - Study Timer
 study-materials.html - Materialet e studimit
+scholarships.html - Bursat dhe mundësitë për studentë
 profile.html - Profili
 settings.html - Settings
 ```
@@ -69,6 +70,7 @@ css/grades.css - Faqja e notave
 css/attendance.css - Faqja e vijueshmërisë
 css/timer.css - Study Timer
 css/study-materials.css - Materialet e studimit
+css/scholarships.css - Faqja Scholarships
 css/profile.css - Profili i studentit
 css/settings.css - Settings i studentit dhe profesorit
 css/professor.css - Stilet e faqeve të profesorit
@@ -91,6 +93,7 @@ js/grades.js - Shfaq notat dhe llogarit mesataren
 js/attendance.js - Shfaq dhe filtron vijueshmërinë
 js/timer.js - Koha e mësimit dhe e pushimit
 js/study-materials.js - Ngarkon, kërkon, hap dhe fshin materialet
+js/scholarships.js - Filtron dhe ruan mundësitë dhe përcjell aplikimet
 js/profile.js - Shfaq dhe ruan të dhënat e profilit
 js/settings.js - Ruan zgjedhjet, shkarkon dhe rikthen të dhënat
 js/professor.js - Logjika e faqeve të profesorit
@@ -133,6 +136,7 @@ Grades.jsx - Notat
 Attendance.jsx - Vijueshmëria
 Timer.jsx - Study Timer
 StudyMaterials.jsx - Materialet e studimit
+Scholarships.jsx - Bursat dhe mundësitë për studentë
 Profile.jsx - Profili
 Settings.jsx - Settings
 ProfessorDashboard.jsx - Professor dashboard
@@ -178,6 +182,8 @@ ProfessorEventForm.jsx - Forma për shtimin e ngjarjeve të profesorit
 TimerRing.jsx - Rrethi që tregon kohën te Study Timer
 MaterialCard.jsx - Karta e një materiali, me hapje, shkarkim dhe fshirje
 UploadForm.jsx - Forma për ngarkimin e materialeve
+OpportunityCard.jsx - Karta e një burse ose mundësie
+OpportunityDetails.jsx - Detajet e një burse ose mundësie
 ```
 
 ### CSS në React
@@ -200,6 +206,7 @@ grades.css - Faqja e notave
 attendance.css - Faqja e vijueshmërisë
 timer.css - Study Timer
 study-materials.css - Materialet e studimit
+scholarships.css - Faqja Scholarships
 profile.css - Profili i studentit
 settings.css - Settings i studentit dhe profesorit
 professor.css - Stilet e faqeve të profesorit
@@ -210,6 +217,7 @@ professor-announcements.css - Njoftimet e profesorit
 ```
 portals.js - Linqet e menusë dhe të dhënat e studentit dhe profesorit
 assignments.js - Detyrat demo të studentit
+opportunities.js - Bursat, praktikat dhe mundësitë demo
 professor.js - Klasat, studentët, detyrat, notat dhe profili demo i profesorit
 ```
 
