@@ -228,3 +228,8 @@ npm run dev
 ```
 
 Shiko [docs/DESIGN.md](docs/DESIGN.md) dhe [docs/TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md).
+
+## Paraqitja e provimeve (exams.html) 
+-Shfaq provimet me lëndën, profesorin dhe datën..
+-Kliko "Paraqit provimin" për ta paraqitur; kliko prapë për ta anuluar.
+-Paraqitja ruhet në browser me localStorage (pa databazë).

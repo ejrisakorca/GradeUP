@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provimet | GradeUP</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+
+    <style>
+        main {
+            padding-top: 32px;
+        }
+        #exam-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 24px
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+    <h1>Paraqitja e provimeve</h1>
+    <div id="exam-list"></div>
+    </main>
+
+    <script>
+        const exams = [
+            {id: "mat", subject: "Mathematics", professor: "Prof. Arta Kelmendi", date: "2027-01-20" },
+            {id: "fiz", subject: "Physics", professor: "Prof. Elira Berisha", date: "2027-01-25" }
+        ];
+
+        const list = document.getElementById("exam-list");
+
+        exams.forEach(function (exam) {
+            list.innerHTML += 
+            '<article class="card">' +
+            "<h3>" + exam.subject + "</h3>" +
+            "<p>" + exam.professor + " | " + exam.date + "</p>" +
+            '<button class="btn btn-primary">Paraqit provimin</button>' +
+            "</article>";
+        });
+
+        list.querySelectorAll("button").forEach(function (button, i) {
+           const key = "exam-" +exams[i].id;
+
+           if (localStorage.getItem(key)) {
+            button.textContent = "Provimi u paraqit me sukses";
+           }
+
+           button.onclick = function() {
+            if (localStorage.getItem(key)) {
+                localStorage.removeItem(key);
+                button.textContent = "Paraqit provimin";
+            }
+            else {
+            localStorage.setItem(key, "po");
+            button.textContent = "Provimi u paraqit me sukses";
+           }
+        };
+        });
+    </script>
+</body>
+</html>
