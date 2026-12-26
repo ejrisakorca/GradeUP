@@ -21,7 +21,12 @@ const roles = {
   }
 };
 
-const pages = ["dashboard", "calendar", "assignments", "grades", "attendance", "profile"];
+const sharedPages = ["dashboard", "calendar", "assignments", "grades", "attendance", "profile"];
+
+const pages = {
+  student: [...sharedPages, "timer", "study-materials"],
+  teacher: [...sharedPages, "classes", "students", "announcements"]
+};
 
 function Login() {
   const [role, setRole] = useState("");
@@ -37,6 +42,11 @@ function Login() {
 
   const fromWhy = searchParams.get("from") === "why-gradeup";
   const backText = fromWhy ? "Back to Why GradeUP" : "Back to home";
+
+  useEffect(() => {
+    const linkRole = searchParams.get("role");
+    if (linkRole === "student" || linkRole === "teacher") chooseRole(linkRole);
+  }, []);
 
   useEffect(() => {
     if (role) passwordInput.current.focus();
@@ -65,8 +75,8 @@ function Login() {
     const next = searchParams.get("next");
     const settings = readStorage(roles[role].settingsKey, { startPage: "dashboard" });
     let page = "dashboard";
-    if (pages.includes(settings.startPage)) page = settings.startPage;
-    if (pages.includes(next)) page = next;
+    if (pages[role].includes(settings.startPage)) page = settings.startPage;
+    if (pages[role].includes(next)) page = next;
     navigate(roles[role].path + "/" + page);
   }
 

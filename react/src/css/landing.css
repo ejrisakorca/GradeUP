@@ -32,6 +32,17 @@
   border-bottom-color: var(--green);
 }
 
+.menu-button {
+  display: none;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -186,6 +197,30 @@
     display: none;
   }
 
+  .nav-wrapper .btn {
+    margin-left: auto;
+    margin-right: 12px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .menu-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    box-shadow: var(--shadow);
+  }
+
   .hero-buttons {
     flex-direction: column;
   }
@@ -211,6 +246,12 @@
 
 .features .text-muted {
   margin-bottom: 24px;
+}
+
+.features-title {
+  margin: 36px 0 16px;
+  color: var(--navy);
+  font-size: 20px;
 }
 
 .features-grid {

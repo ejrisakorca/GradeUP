@@ -13,6 +13,7 @@ function startLogin() {
   const resetEmail = document.querySelector("#reset-email");
   const resetMessage = document.querySelector("#reset-message");
   const backHome = document.querySelector(".back-home");
+  const params = new URLSearchParams(window.location.search);
   let selectedRole = "";
 
   function showMessage(element, text, type) {
@@ -63,9 +64,12 @@ function startLogin() {
     const settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
     if (settings.startPage) page = settings.startPage;
 
-    const next = new URLSearchParams(window.location.search).get("next");
-    const nextPages = ["calendar", "assignments", "grades", "attendance", "profile"];
-    if (nextPages.includes(next)) {
+    const next = params.get("next");
+    const nextPages = {
+      student: ["calendar", "assignments", "grades", "attendance", "profile", "timer", "study-materials"],
+      teacher: ["calendar", "assignments", "grades", "attendance", "profile", "classes", "students", "announcements"]
+    };
+    if (nextPages[selectedRole].includes(next)) {
       page = (selectedRole === "teacher" ? "professor-" : "") + next + ".html";
     }
     window.location.href = base + page;
@@ -97,6 +101,9 @@ function startLogin() {
     }
     showMessage(resetMessage, "Contact your school to reset your password.", "success");
   });
+
+  const role = params.get("role");
+  if (role === "student" || role === "teacher") chooseRole(role);
 
   if (window.location.search.indexOf("from=why-gradeup") !== -1) {
     backHome.href = "why-gradeup.html";
