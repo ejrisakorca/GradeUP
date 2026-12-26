@@ -1,61 +1,137 @@
 <!DOCTYPE html>
-<html lang="sq">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Provimet | GradeUP</title>
+    <title>Exams | GradeUP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/grades.css">
 
-    <style>
-        main {
-            padding-top: 32px;
-        }
-        #exam-list {
-            display: grid;
-            gap: 16px;
-            margin-top: 24px
-        }
-    </style>
+   
 </head>
 <body>
-    <main class="container">
-    <h1>Paraqitja e provimeve</h1>
-    <div id="exam-list"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="index.html">
+            <i class="bi bi-mortarboard-fill"></i>
+            <span>Grade<span>UP</span></span>
+        </a>
+
+        <p class="sidebar-caption">STUDENT PORTAL</p>
+        <nav class="sidebar-nav">
+            <a class="side-link" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+            <a class="side-link" href="study-materials.html"><i class="bi bi-book-half"></i>Study Materials</a>
+            <a class="side-link" href="scholarships.html"><i class="bi bi-mortarboard"></i>Scholarships</a>
+            <a class="side-link" href="calendar.html"><i class="bi bi-calendar3"></i>Calendar</a>
+            <a class="side-link" href="assignments.html"><i class="bi bi-journal-check"></i>Assignments</a>
+            <a class="side-link" href="grades.html"><i class="bi bi-bar-chart-line"></i>Grades</a>
+            <a class="side-link is-active" href="exams.html"><i class="bi bi-pencil-square"></i>Exams</a>
+            <a class="side-link" href="attendance.html"><i class="bi bi-check2-circle"></i>Attendance</a>
+            <a class="side-link" href="timer.html"><i class="bi bi-stopwatch"></i>Study Timer</a>
+        </nav>
+
+        <p class="sidebar-caption sidebar-caption-lower">ACCOUNT</p>
+        <nav class="sidebar-nav">
+            <a class="side-link" href="profile.html"><i class="bi bi-person"></i>Profile</a>
+            <a class="side-link" href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-student">
+                <span class="avatar avatar-small">EK</span>
+                <span>
+                    <strong>Era Krasniqi</strong>
+                    <small>Student account</small>
+                </span>
+            </div>
+            <a class="side-link logout-link" href="login.html"><i class="bi bi-box-arrow-left"></i>Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="topbar">
+            <button class="icon-button mobile-menu-button" id="menu-toggle" type="button">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="breadcrumb-line">
+                <a href="index.html">Home</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>Exams</span>
+            </div>
+            <div class="topbar-actions">
+                <span class="topbar-date" data-current-date></span>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">PLAN YOUR EXAMS</p>
+                    <h1>Exam Registration</h1>
+                    <p class="page-subtitle">Register for your upcoming exams.</p>
+                </div>
+            </section>
+    
+            <div class="table-responsive">
+                <table class="table grades-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                             <th>Professor</th>
+                              <th>Date</th>
+                               <th>Registration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exam-list"></tbody>
+                </table>
+            </div>
+        </div>
     </main>
+
+    <script src="js/dashboard.js"></script>
 
     <script>
         const exams = [
-            {id: "mat", subject: "Mathematics", professor: "Prof. Arta Kelmendi", date: "2027-01-20" },
-            {id: "fiz", subject: "Physics", professor: "Prof. Elira Berisha", date: "2027-01-25" }
+            {id: "mat1", subject: "Mathematics", professor: "Dr. Arben Hoxha", date: "2027-01-20" },
+              {id: "mat2", subject: "Mathematics", professor: "Prof. Arta Kelmendi", date: "2027-01-20" },
+            {id: "fiz", subject: "Physics", professor: "Dr. Luan Berisha", date: "2027-01-25" },
+              {id: "cp", subject: "Computer Science", professor: "Prof. Elira Berisha", date: "2027-01-15" },
+                {id: "en", subject: "English", professor: "Ms. Mira Gashi", date: "2027-01-27" },
         ];
 
         const list = document.getElementById("exam-list");
 
         exams.forEach(function (exam) {
             list.innerHTML += 
-            '<article class="card">' +
-            "<h3>" + exam.subject + "</h3>" +
-            "<p>" + exam.professor + " | " + exam.date + "</p>" +
-            '<button class="btn btn-primary">Paraqit provimin</button>' +
-            "</article>";
+           "<tr>" +
+            "<td><strong>" + exam.subject + "</strong></td>" +
+            "<td>" + exam.professor + "</td>" + 
+            "<td>" + exam.date + "</td>" + 
+            '<td><button class="btn btn-primary">Register Exam</button></td>' +
+            "</tr>";
         });
 
         list.querySelectorAll("button").forEach(function (button, i) {
-           const key = "exam-" +exams[i].id;
+           const key = "exam-" + exams[i].id;
 
            if (localStorage.getItem(key)) {
-            button.textContent = "Provimi u paraqit me sukses";
+            button.textContent = "Registered successfully";
            }
 
            button.onclick = function() {
             if (localStorage.getItem(key)) {
                 localStorage.removeItem(key);
-                button.textContent = "Paraqit provimin";
+                button.textContent = "Register Exam";
             }
             else {
             localStorage.setItem(key, "po");
-            button.textContent = "Provimi u paraqit me sukses";
+            button.textContent = "Registered successfully";
            }
         };
         });
