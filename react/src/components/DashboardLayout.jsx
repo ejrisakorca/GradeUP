@@ -2,11 +2,18 @@ import { useEffect, useState } from "react";
 import Sidebar from "./Sidebar.jsx";
 import Topbar from "./Topbar.jsx";
 import Toast from "./Toast.jsx";
+import { professorPortal, studentPortal } from "../data/portals.js";
 import "../css/dashboard.css";
+import "../css/professor.css";
 
 function DashboardLayout(props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const portal = props.professor ? professorPortal : studentPortal;
+
+  let className = "dashboard-app page-" + props.name;
+  if (props.professor) className += " professor-app";
+  if (menuOpen) className += " sidebar-open";
 
   useEffect(() => {
     function handleKey(event) {
@@ -17,12 +24,13 @@ function DashboardLayout(props) {
   }, []);
 
   return (
-    <div className={"dashboard-app page-" + props.name + (menuOpen ? " sidebar-open" : "")}>
+    <div className={className}>
       <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)}></div>
-      <Sidebar onClose={() => setMenuOpen(false)} />
+      <Sidebar portal={portal} onClose={() => setMenuOpen(false)} />
 
       <main className="dashboard-main">
         <Topbar
+          portal={portal}
           title={props.title}
           menuOpen={menuOpen}
           onMenuClick={() => setMenuOpen(!menuOpen)}
@@ -31,8 +39,8 @@ function DashboardLayout(props) {
         <div className="page-content">
           {props.children}
           <footer className="dashboard-footer">
-            GradeUP student portal
-            <span>Demo data · Not connected to school records</span>
+            {portal.footer}
+            <span>{props.footer || "Demo data · Not connected to school records"}</span>
           </footer>
         </div>
       </main>
