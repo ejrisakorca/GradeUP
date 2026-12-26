@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `${savedIds.length} saved`;
 
     getElement("#applicationSectionCount").textContent =
-      `${applications.length} applications`;
+      `${applications.length} ${applications.length === 1 ? "application" : "applications"}`;
   }
 
   // =========================================
