@@ -49,7 +49,7 @@ function startLogin() {
     if (!this.reportValidity()) return;
     const details = roles[selectedRole];
     const address = email.value.trim().toLowerCase();
-    if (address.indexOf(details.domain) !== address.length - details.domain.length) {
+    if (!address.endsWith(details.domain)) {
       showMessage(message, "Use an email ending in " + details.domain, "error");
       return;
     }
@@ -94,8 +94,7 @@ function startLogin() {
     event.preventDefault();
     if (!this.reportValidity()) return;
     const details = roles[selectedRole];
-    if (!details || resetEmail.value.toLowerCase().indexOf(details.domain) !==
-      resetEmail.value.length - details.domain.length) {
+    if (!details || !resetEmail.value.trim().toLowerCase().endsWith(details.domain)) {
       showMessage(resetMessage, "Enter a valid email for your role.", "error");
       return;
     }

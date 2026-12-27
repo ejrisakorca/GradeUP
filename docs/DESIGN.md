@@ -40,7 +40,7 @@ All values live in [`css/variables.css`](../css/variables.css). **Never hard-cod
 **Teacher:** Dashboard · Calendar · Assignments (create) · Profile
 
 ## Images needed (`assets/img/`)
-- `university.jpg`: hero
+- `Fakulteti_Teknik_-_Prishtine.jpg`: hero
 - `student-studying.svg`: About section
 - `library.jpg`: Login page
 - `avatar-student.svg`, `avatar-teacher.svg`: dashboards

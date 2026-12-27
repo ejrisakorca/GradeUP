@@ -43,7 +43,7 @@ function Home() {
             </div>
           </div>
           <div className="hero-image">
-            <img src="/img/university.jpg" alt="University campus building" />
+            <img src="/img/Fakulteti_Teknik_-_Prishtine.jpg" alt="University campus building" />
           </div>
         </div>
 

@@ -66,6 +66,10 @@
             </div>
             <div class="topbar-actions">
                 <span class="topbar-date" data-current-date></span>
+                <button class="icon-button" type="button" data-toast="You're all caught up.">
+                    <i class="bi bi-bell"></i>
+                </button>
+                <a href="profile.html"><span class="avatar">EK</span></a>
             </div>
         </header>
 
@@ -91,8 +95,14 @@
                     <tbody id="exam-list"></tbody>
                 </table>
             </div>
+            <footer class="dashboard-footer">
+                GradeUP student portal
+                    <span>Demo data · Not connected to school records</span>
+            </footer>
         </div>
     </main>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
 
     <script src="js/dashboard.js"></script>
 
@@ -118,22 +128,25 @@
         });
 
         list.querySelectorAll("button").forEach(function (button, i) {
-           const key = "exam-" + exams[i].id;
+            const key = "exam-" + exams[i].id;
 
-           if (localStorage.getItem(key)) {
-            button.textContent = "Registered successfully";
-           }
-
-           button.onclick = function() {
             if (localStorage.getItem(key)) {
-                localStorage.removeItem(key);
-                button.textContent = "Register Exam";
+                 button.textContent = "Cancel registration";
+                 button.className = "btn btn-outline";
             }
-            else {
-            localStorage.setItem(key, "po");
-            button.textContent = "Registered successfully";
-           }
-        };
+            
+            button.onclick = function () {
+                if (localStorage.getItem(key)) {
+                    localStorage.removeItem(key);
+                    button.textContent = "Register Exam";
+                    button.className = "btn btn-primary";
+                }
+                else {
+                    localStorage.setItem(key, "po");
+                    button.textContent = "Cancel registration";
+                    button.className = "btn btn-outline";
+                }
+            };     
         });
     </script>
 </body>
