@@ -28,7 +28,7 @@ dashboard.html - Student dashboard
 calendar.html - Kalendari i studentit
 assignments.html - Detyrat
 grades.html - Notat
-exams.html Regjistrimi i provimeve
+exams.html - Regjistrimi i provimeve
 attendance.html - Vijueshmëria
 timer.html - Study Timer
 study-materials.html - Materialet e studimit
