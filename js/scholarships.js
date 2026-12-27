@@ -2,9 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  // =========================================
-  // GRADEUP - SCHOLARSHIPS & OPPORTUNITIES
-  // =========================================
+  
 
   const opportunities = [
     {
@@ -119,9 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeCategory = "all";
   let activeOpportunityId = null;
 
-  // =========================================
-  // LOCAL STORAGE
-  // =========================================
 
   function readStorage(key) {
     try {
@@ -156,9 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
     writeStorage(STORAGE_APPLICATIONS, applications);
   }
 
-  // =========================================
-  // HELPERS
-  // =========================================
 
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => ({
@@ -230,9 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2800);
   }
 
-  // =========================================
-  // COUNTERS
-  // =========================================
+
 
   function updateCounters() {
     getElement("#totalOpportunities").textContent = opportunities.length;
@@ -296,9 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return filtered;
   }
 
-  // =========================================
-  // OPPORTUNITY CARD
-  // =========================================
+ 
 
   function createOpportunityCard(opportunity) {
     const isSaved = savedIds.includes(opportunity.id);
@@ -359,9 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // =========================================
-  // FEATURED OPPORTUNITY
-  // =========================================
+
 
   function renderFeatured() {
     const featured = opportunities.find(item => item.featured);
@@ -418,9 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // =========================================
-  // RENDER OPPORTUNITIES
-  // =========================================
+
 
   function renderOpportunities() {
     const filtered = getFilteredOpportunities();
@@ -435,9 +419,7 @@ document.addEventListener("DOMContentLoaded", () => {
     emptyState.hidden = filtered.length !== 0;
   }
 
-  // =========================================
-  // SAVE / REMOVE OPPORTUNITY
-  // =========================================
+  
 
   function toggleSaved(id) {
     const numericId = Number(id);
@@ -457,9 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDialogSaveButton();
   }
 
-  // =========================================
-  // SAVED OPPORTUNITIES
-  // =========================================
+ 
 
   function renderSaved() {
     const savedOpportunities = savedIds
@@ -508,9 +488,6 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join("");
   }
 
-  // =========================================
-  // APPLICATION TRACKER
-  // =========================================
 
   function renderApplications() {
     if (applications.length === 0) {
@@ -625,9 +602,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Application removed from tracker.");
   }
 
-  // =========================================
-  // OPPORTUNITY DIALOG
-  // =========================================
+
 
   function openOpportunityDialog(id) {
     const opportunity = getOpportunity(id);
@@ -693,9 +668,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : '<i class="bi bi-bookmark"></i> Save';
   }
 
-  // =========================================
-  // EVENT LISTENERS
-  // =========================================
+ 
 
   document.querySelectorAll(".category-btn").forEach(button => {
     button.addEventListener("click", () => {
@@ -789,9 +762,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // =========================================
-  // INITIAL RENDER
-  // =========================================
+  
 
   renderFeatured();
   renderOpportunities();
