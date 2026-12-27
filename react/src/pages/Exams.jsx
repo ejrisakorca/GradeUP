@@ -57,11 +57,11 @@ function Exams() {
                                 <td>{exam.professor}</td>
                                 <td>{exam.date}</td>
                                 <td>
-                                <Button variant="primary" onClick={() => handleClick(exam.id)}>
-                                    {registered.includes(exam.id) ? "Registered successfully" : "Register Exam"}
-                                </Button>
-                                </td>
-                            </tr>
+                                <Button variant={registered.includes(exam.id) ? "outline" : "primary"} onClick={() => handleClick(exam.id)}>
+                                    {registered.includes(exam.id) ? "Cancel registration" : "Register Exam"}
+                                    </Button>
+                                    </td>
+                                    </tr>
                         ))}
                     </tbody>
                 </Table>

@@ -5,7 +5,7 @@ Platforma ka dy pjesë, një për studentët dhe një për profesorët. Student�
 
 Projektin e kemi punuar në dy versione. Versioni i parë është krijuar me HTML, CSS dhe JavaScript, ndërsa versioni i dytë me React. Të dy versionet kanë pothuajse të njëjtën pamje dhe funksione. Të dhënat janë vetëm për demonstrim dhe ruhen në browser, pasi projekti nuk ka lidhje me backend.
 
-Në këtë repository gjendet kodi i të dy versioneve, fotot, ikonat dhe dokumentacioni i projektit. .
+Në këtë repository gjendet kodi i të dy versioneve, fotot, ikonat dhe dokumentacioni i projektit. 
 
 ## Struktura
 
@@ -28,6 +28,7 @@ dashboard.html - Student dashboard
 calendar.html - Kalendari i studentit
 assignments.html - Detyrat
 grades.html - Notat
+exams.html Regjistrimi i provimeve
 attendance.html - Vijueshmëria
 timer.html - Study Timer
 study-materials.html - Materialet e studimit
@@ -133,6 +134,7 @@ Dashboard.jsx - Student dashboard
 Calendar.jsx - Kalendari i studentit
 Assignments.jsx - Detyrat
 Grades.jsx - Notat
+Exams.jsx - Regjistrimi i provimeve
 Attendance.jsx - Vijueshmëria
 Timer.jsx - Study Timer
 StudyMaterials.jsx - Materialet e studimit
