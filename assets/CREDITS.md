@@ -4,7 +4,7 @@
 
 | File | Source | Author | License |
 |---|---|---|---|
-| `university.jpg` | [Clocktower Quad, West Campus, Duke University](https://commons.wikimedia.org/wiki/File:Clocktower_Quad,_West_Campus,_Duke_University,_Durham,_NC_(48960676501).jpg) | Warren LeMay | CC0 (no attribution required) |
+| `Fakulteti_Teknik_-_Prishtine.jpg` | [Fakulteti Teknik - Prishtine](https://commons.wikimedia.org/wiki/File:Fakulteti_Teknik_-_Prishtine.jpg) | Ritamaliqi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `library.jpg` | [Old Geodesy library books](https://commons.wikimedia.org/wiki/File:Old_Geodesy_library_books.jpg) | Bibliothek Wissenschaftspark Albert Einstein | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) — **credit required** (put it in the footer) |
 
 Both photos were resized and compressed for the web.

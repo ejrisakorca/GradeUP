@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GradeUP brings your academic information together, helping students and teachers stay organized.">
-  <title>GradeUP — Take Control of Your Academic Journey</title>
+  <title>Features | GradeUP</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,11 +26,14 @@
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="features.html">Features</a></li>
+          <li><a href="features.html" class="active">Features</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
       <a href="login.html" class="btn btn-primary">Login</a>
+      <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
     </div>
   </header>
 
@@ -40,45 +43,101 @@
       <div class="container">
         <h2>Our Features</h2>
         <p class="text-muted">Everything you need in one place.</p>
+        <h3 class="features-title">For Students</h3>
         <div class="features-grid">
-          <a href="login.html?next=calendar">
+          <a href="login.html?role=student&next=calendar">
             <article class="card">
               <i class="bi bi-calendar3 icon-calendar"></i>
               <h3>Calendar</h3>
               <p>View schedules, deadlines and events.</p>
             </article>
           </a>
-          <a href="login.html?next=assignments">
+          <a href="login.html?role=student&next=assignments">
             <article class="card">
               <i class="bi bi-file-earmark-text icon-assignments"></i>
               <h3>Assignments</h3>
-              <p>Track and submit your assignments.</p>
+              <p>Track your assignments and due dates.</p>
             </article>
           </a>
-          <a href="login.html?next=grades">
+          <a href="login.html?role=student&next=grades">
             <article class="card">
               <i class="bi bi-bar-chart-fill icon-assignments"></i>
               <h3>Grades</h3>
               <p>Check your grades and progress.</p>
             </article>
           </a>
-          <a href="login.html?next=profile">
-            <article class="card">
-              <i class="bi bi-person-fill icon-calendar"></i>
-              <h3>Profile</h3>
-              <p>Manage your account details.</p>
-            </article>
-          </a>
-          <a href="login.html?next=attendance">
+          <a href="login.html?role=student&next=attendance">
             <article class="card">
               <i class="bi bi-check-circle-fill icon-assignments"></i>
               <h3>Attendance</h3>
               <p>View your attendance records.</p>
             </article>
           </a>
+          <a href="login.html?role=student&next=timer">
+            <article class="card">
+              <i class="bi bi-stopwatch icon-calendar"></i>
+              <h3>Study Timer</h3>
+              <p>Stay focused while you study.</p>
+            </article>
+          </a>
+          <a href="login.html?role=student&next=study-materials">
+            <article class="card">
+              <i class="bi bi-book-half icon-assignments"></i>
+              <h3>Study Materials</h3>
+              <p>Keep your notes and files in one place.</p>
+            </article>
+          </a>
+        </div>
+
+        <h3 class="features-title">For Professors</h3>
+        <div class="features-grid">
+          <a href="login.html?role=teacher&next=classes">
+            <article class="card">
+              <i class="bi bi-easel icon-calendar"></i>
+              <h3>My Classes</h3>
+              <p>Organize your classes in one place.</p>
+            </article>
+          </a>
+          <a href="login.html?role=teacher&next=students">
+            <article class="card">
+              <i class="bi bi-people-fill icon-assignments"></i>
+              <h3>Students</h3>
+              <p>View the students in your classes.</p>
+            </article>
+          </a>
+          <a href="login.html?role=teacher&next=assignments">
+            <article class="card">
+              <i class="bi bi-file-earmark-text icon-assignments"></i>
+              <h3>Assignments</h3>
+              <p>Manage coursework and due dates.</p>
+            </article>
+          </a>
+          <a href="login.html?role=teacher&next=grades">
+            <article class="card">
+              <i class="bi bi-bar-chart-fill icon-assignments"></i>
+              <h3>Grades</h3>
+              <p>Keep track of student grades.</p>
+            </article>
+          </a>
+          <a href="login.html?role=teacher&next=attendance">
+            <article class="card">
+              <i class="bi bi-check-circle-fill icon-assignments"></i>
+              <h3>Attendance</h3>
+              <p>Follow attendance for each class.</p>
+            </article>
+          </a>
+          <a href="login.html?role=teacher&next=announcements">
+            <article class="card">
+              <i class="bi bi-megaphone-fill icon-calendar"></i>
+              <h3>Announcements</h3>
+              <p>Share updates with your students.</p>
+            </article>
+          </a>
         </div>
       </div>
     </section>
+
+  </main>
 
   <footer class="site-footer">
     <div class="container">

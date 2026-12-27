@@ -21,7 +21,12 @@ const roles = {
   }
 };
 
-const pages = ["dashboard", "calendar", "assignments", "grades", "attendance", "profile"];
+const sharedPages = ["dashboard", "calendar", "assignments", "grades", "attendance", "profile"];
+
+const pages = {
+  student: [...sharedPages, "timer", "study-materials"],
+  teacher: [...sharedPages, "classes", "students", "announcements"]
+};
 
 function Login() {
   const [role, setRole] = useState("");
@@ -37,6 +42,11 @@ function Login() {
 
   const fromWhy = searchParams.get("from") === "why-gradeup";
   const backText = fromWhy ? "Back to Why GradeUP" : "Back to home";
+
+  useEffect(() => {
+    const linkRole = searchParams.get("role");
+    if (linkRole === "student" || linkRole === "teacher") chooseRole(linkRole);
+  }, []);
 
   useEffect(() => {
     if (role) passwordInput.current.focus();
@@ -65,8 +75,8 @@ function Login() {
     const next = searchParams.get("next");
     const settings = readStorage(roles[role].settingsKey, { startPage: "dashboard" });
     let page = "dashboard";
-    if (pages.includes(settings.startPage)) page = settings.startPage;
-    if (pages.includes(next)) page = next;
+    if (pages[role].includes(settings.startPage)) page = settings.startPage;
+    if (pages[role].includes(next)) page = next;
     navigate(roles[role].path + "/" + page);
   }
 
@@ -161,10 +171,6 @@ function Login() {
             </div>
 
             <div className="form-options">
-              <div className="form-check">
-                <input type="checkbox" id="remember" />{" "}
-                <label htmlFor="remember">Remember me</label>
-              </div>
               <a href="#" className="forgot-link" onClick={openReset}>
                 Forgot password?
               </a>
@@ -184,7 +190,7 @@ function Login() {
           >
             <h2>Reset Password</h2>
             <p className="text-muted small">
-              Write your email and we will send you a link to create a new password.
+              Write your university email to see how to reset your password.
             </p>
 
             <div className="form-group">
@@ -201,7 +207,7 @@ function Login() {
             <p className={"form-message " + resetMessage.type}>{resetMessage.text}</p>
 
             <button type="submit" className="btn btn-primary login-btn">
-              Send reset link
+              Reset password
             </button>
 
             <a href="#" className="back-link" onClick={closeReset}>

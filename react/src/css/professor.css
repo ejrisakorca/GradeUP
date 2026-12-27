@@ -756,7 +756,8 @@
 
   .profile-identity hr {
     margin: 18px 0;
-    border-color: #efeee9;
+    border: 0;
+    border-top: 1px solid #efeee9;
     opacity: 1;
   }
 
